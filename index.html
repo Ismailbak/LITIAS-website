@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LITIAS — Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé. FMPC, Université Hassan II de Casablanca.">
+  <title>LITIAS — Laboratoire d'Innovation et d'Intelligence Artificielle en Santé</title>
+  <link rel="icon" type="image/png" href="Visual assets/lab_logo_4by4.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" role="banner">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="LITIAS Home">
+        <img src="Visual assets/lab_logo_4by4.png" alt="LITIAS Logo">
+        <span class="navbar__logo-text">LITIAS</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" role="navigation" aria-hidden="true">
+        <a href="index.html" class="nav-menu__link" data-i18n="nav.home">Accueil</a>
+        <a href="about.html" class="nav-menu__link" data-i18n="nav.about">À propos</a>
+        <a href="teams.html" class="nav-menu__link" data-i18n="nav.teams">Équipes</a>
+        <a href="publications.html" class="nav-menu__link" data-i18n="nav.publications">Publications</a>
+        <a href="blog.html" class="nav-menu__link" data-i18n="nav.blog">Blog</a>
+        <a href="contact.html" class="nav-menu__link" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <button class="lang-toggle__btn active" data-lang="fr">FR</button>
+          <button class="lang-toggle__btn" data-lang="en">EN</button>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section class="hero hero--home">
+      <div class="hero__decoration hero__decoration--1"></div>
+      <div class="hero__decoration hero__decoration--2"></div>
+      <div class="hero__decoration hero__decoration--3"></div>
+
+      <div class="hero__content">
+        <img src="Visual assets/lab_logo_4by4.png" alt="LITIAS Logo" class="hero__logo">
+        <h1 class="hero__title">LITIAS</h1>
+        <p class="hero__lab-name" data-i18n="home.hero.labname">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé</p>
+        <p class="hero__affiliation" data-i18n="home.hero.affiliation">FMPC – Université Hassan II de Casablanca | CHU Ibn Rochd, Casablanca, Maroc</p>
+        <p class="hero__slogan" data-i18n="home.hero.slogan">Excellence en IA et santé, transformant les données cliniques en avancées biomédicales majeures.</p>
+        <a href="teams.html" class="btn btn--primary" data-i18n="home.hero.cta">Découvrir nos recherches</a>
+      </div>
+    </section>
+
+    <!-- ========== MISSION ========== -->
+    <section class="section" id="mission">
+      <div class="container">
+        <div class="section__header reveal">
+          <h2 class="section__title" data-i18n="home.mission.title">Notre Mission</h2>
+        </div>
+        <div class="grid grid--2">
+          <div class="card card--feature reveal reveal--delay-1">
+            <div class="card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </div>
+            <p class="card__text" data-i18n="home.mission.item1">Développer des solutions d'intelligence artificielle appliquées à la santé</p>
+          </div>
+          <div class="card card--feature reveal reveal--delay-2">
+            <div class="card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <p class="card__text" data-i18n="home.mission.item2">Exploiter les données cliniques pour améliorer la prise de décision médicale</p>
+          </div>
+          <div class="card card--feature reveal reveal--delay-3">
+            <div class="card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h10"/></svg>
+            </div>
+            <p class="card__text" data-i18n="home.mission.item3">Optimiser les systèmes de Dossier Patient Informatisé</p>
+          </div>
+          <div class="card card--feature reveal reveal--delay-4">
+            <div class="card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <p class="card__text" data-i18n="home.mission.item4">Promouvoir une IA médicale éthique, sécurisée et responsable</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VISION ========== -->
+    <section class="section section--alt" id="vision">
+      <div class="container">
+        <div class="section__header reveal">
+          <h2 class="section__title" data-i18n="home.vision.title">Notre Vision</h2>
+        </div>
+        <div class="reveal" style="max-width: 760px; margin: 0 auto; text-align: center;">
+          <p style="font-size: var(--font-size-lg); line-height: var(--line-height-relaxed);" data-i18n="home.vision.desc">
+            Transformer les données cliniques en avancées biomédicales majeures, en positionnant le laboratoire comme un acteur clé de l'innovation en santé numérique au Maroc et à l'international.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPERTISE ========== -->
+    <section class="section" id="expertise">
+      <div class="container">
+        <div class="section__header reveal">
+          <h2 class="section__title" data-i18n="home.expertise.title">Domaines d'expertise</h2>
+        </div>
+        <div class="grid grid--3">
+          <div class="expertise-item reveal reveal--delay-1">
+            <div class="expertise-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            </div>
+            <div>
+              <h4 class="expertise-item__title" data-i18n="home.expertise.1.title">Intelligence Artificielle en Santé</h4>
+              <p class="expertise-item__desc" data-i18n="home.expertise.1.desc">Algorithmes d'apprentissage profond et modèles prédictifs pour le diagnostic et le pronostic</p>
+            </div>
+          </div>
+          <div class="expertise-item reveal reveal--delay-2">
+            <div class="expertise-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <div>
+              <h4 class="expertise-item__title" data-i18n="home.expertise.2.title">Analyse des Données Cliniques</h4>
+              <p class="expertise-item__desc" data-i18n="home.expertise.2.desc">Extraction de connaissances et analyse statistique avancée des données de santé</p>
+            </div>
+          </div>
+          <div class="expertise-item reveal reveal--delay-3">
+            <div class="expertise-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </div>
+            <div>
+              <h4 class="expertise-item__title" data-i18n="home.expertise.3.title">Systèmes de Santé Numériques</h4>
+              <p class="expertise-item__desc" data-i18n="home.expertise.3.desc">Conception et optimisation de plateformes numériques pour les établissements de santé</p>
+            </div>
+          </div>
+          <div class="expertise-item reveal reveal--delay-1">
+            <div class="expertise-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+            </div>
+            <div>
+              <h4 class="expertise-item__title" data-i18n="home.expertise.4.title">Dossier Patient Informatisé</h4>
+              <p class="expertise-item__desc" data-i18n="home.expertise.4.desc">Interopérabilité, structuration et exploitation intelligente des DPI</p>
+            </div>
+          </div>
+          <div class="expertise-item reveal reveal--delay-2">
+            <div class="expertise-item__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg>
+            </div>
+            <div>
+              <h4 class="expertise-item__title" data-i18n="home.expertise.5.title">Aide à la Décision Clinique</h4>
+              <p class="expertise-item__desc" data-i18n="home.expertise.5.desc">Outils d'aide à la décision basés sur l'IA pour les professionnels de santé</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== APPROACH ========== -->
+    <section class="section section--alt" id="approach">
+      <div class="container">
+        <div class="section__header reveal">
+          <h2 class="section__title" data-i18n="home.approach.title">Notre Approche</h2>
+          <p class="section__subtitle" data-i18n="home.approach.desc">Le laboratoire s'inscrit dans une dynamique de collaboration interdisciplinaire pour faire progresser la médecine grâce aux technologies numériques.</p>
+        </div>
+        <div class="grid grid--3">
+          <div class="card card--feature reveal reveal--delay-1">
+            <div class="card__icon" style="background: rgba(123, 175, 76, 0.12); color: var(--green);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h4 class="card__title" data-i18n="home.approach.item1.title">Chercheurs</h4>
+            <p class="card__text" data-i18n="home.approach.item1.desc">Excellence académique et rigueur scientifique</p>
+          </div>
+          <div class="card card--feature reveal reveal--delay-2">
+            <div class="card__icon" style="background: rgba(224, 122, 95, 0.12); color: var(--coral);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <h4 class="card__title" data-i18n="home.approach.item2.title">Cliniciens</h4>
+            <p class="card__text" data-i18n="home.approach.item2.desc">Expertise médicale et compréhension des besoins cliniques</p>
+          </div>
+          <div class="card card--feature reveal reveal--delay-3">
+            <div class="card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h10"/></svg>
+            </div>
+            <h4 class="card__title" data-i18n="home.approach.item3.title">Ingénieurs IA</h4>
+            <p class="card__text" data-i18n="home.approach.item3.desc">Maîtrise technologique et innovation en données</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== INSTITUTIONS ========== -->
+    <section class="section" id="institutions">
+      <div class="container">
+        <div class="section__header reveal">
+          <h2 class="section__title" data-i18n="home.institutions.title">Institutions partenaires</h2>
+        </div>
+        <div class="institutions reveal">
+          <div class="institution-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3l20 0"/><path d="M3 3v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V3"/><path d="M10 9v6"/><path d="M14 9v6"/><path d="M2 21h20"/></svg>
+            FMPC – Université Hassan II de Casablanca
+          </div>
+          <div class="institution-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6V2H8"/><path d="m8 18-4 4V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2Z"/><path d="M2 12h2"/><path d="M9 11v2"/><path d="M15 11v2"/><path d="M20 12h2"/></svg>
+            CHU Ibn Rochd de Casablanca
+          </div>
+          <div class="institution-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 10 3 12 0v-5"/></svg>
+            Université Hassan II de Casablanca (UH2C)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="section section--alt" id="cta">
+      <div class="container">
+        <div class="reveal" style="text-align: center; max-width: 600px; margin: 0 auto;">
+          <h2 class="section__title" data-i18n="home.cta.title" style="margin-bottom: var(--space-md);">Rejoignez notre communauté de recherche</h2>
+          <p class="section__subtitle" data-i18n="home.cta.desc" style="margin-bottom: var(--space-xl);">Découvrez comment le LITIAS façonne l'avenir de la santé grâce à l'IA.</p>
+          <a href="contact.html" class="btn btn--primary" data-i18n="home.cta.btn">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h4 class="footer__section-title" data-i18n="footer.about.title">LITIAS</h4>
+          <p class="footer__description" data-i18n="footer.about.desc">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé — FMPC, Université Hassan II de Casablanca.</p>
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="ResearchGate" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .078.53h-.005a3.334 3.334 0 0 0 .112.44c.244.743.65 1.303 1.213 1.677.565.376 1.256.564 2.073.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82h-3.5v.752h2.14c-.01.695-.07 1.253-.184 1.633-.168.558-.478.972-.93 1.234-.453.262-1.03.395-1.724.395-.665 0-1.208-.17-1.627-.505-.418-.336-.7-.84-.846-1.52-.057-.265-.09-.634-.098-1.106V6.17c0-.424.017-.778.052-1.064.036-.286.09-.497.155-.63.18-.398.466-.7.857-.904.39-.204.873-.306 1.448-.306.676 0 1.217.184 1.62.553.403.37.66.894.773 1.57h1.52c-.147-1.036-.548-1.86-1.2-2.47C21.82.305 20.84 0 19.585 0zM7.15 2.48c-1.322 0-2.404.337-3.248 1.01-.844.673-1.37 1.608-1.575 2.806-.035.208-.064.467-.083.776a18.565 18.565 0 0 0-.025 1.178c0 .476.007.894.022 1.255.013.36.038.666.074.912.213 1.394.78 2.37 1.7 2.93.92.56 2.028.84 3.32.84.655 0 1.27-.065 1.848-.193.578-.13 1.09-.35 1.537-.666l-.562-1.107c-.368.248-.76.432-1.174.548a4.773 4.773 0 0 1-1.37.186 3.71 3.71 0 0 1-1.698-.378c-.496-.253-.87-.615-1.12-1.093-.146-.27-.26-.607-.342-1.013a7.478 7.478 0 0 1-.127-1.504c0-.468.015-.876.044-1.225.03-.35.07-.647.123-.894.147-.7.44-1.236.876-1.607.437-.37.98-.556 1.63-.556.667 0 1.192.178 1.575.533.384.355.626.853.73 1.493h1.502c-.123-.964-.455-1.742-.994-2.33-.54-.59-1.3-.953-2.275-1.09a6.33 6.33 0 0 0-.86-.058z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__section-title" data-i18n="footer.links.title">Liens rapides</h4>
+          <div class="footer__links">
+            <a href="index.html" class="footer__link" data-i18n="nav.home">Accueil</a>
+            <a href="about.html" class="footer__link" data-i18n="nav.about">À propos</a>
+            <a href="teams.html" class="footer__link" data-i18n="nav.teams">Équipes</a>
+            <a href="publications.html" class="footer__link" data-i18n="nav.publications">Publications</a>
+            <a href="blog.html" class="footer__link" data-i18n="nav.blog">Blog</a>
+            <a href="contact.html" class="footer__link" data-i18n="nav.contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__section-title" data-i18n="footer.contact.title">Contact</h4>
+          <div class="footer__contact-item">
+            <span>✉</span>
+            <span>litias@uh2c.ac.ma</span>
+          </div>
+          <div class="footer__contact-item">
+            <span>☎</span>
+            <span>+212 5XX-XXXXXX</span>
+          </div>
+          <div class="footer__contact-item">
+            <span>📍</span>
+            <span>FMPC, CHU Ibn Rochd, Casablanca</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span data-i18n="footer.rights">© 2024 LITIAS. Tous droits réservés.</span>
+        <span data-i18n="footer.affiliation">FMPC – Université Hassan II de Casablanca | CHU Ibn Rochd</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
