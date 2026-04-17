@@ -112,8 +112,8 @@ const translations = {
   },
   "about.history.title":  { fr: "Notre Histoire", en: "Our History" },
   "about.history.desc": {
-    fr: "Fondé en 2024 à Casablanca, le LITIAS est un laboratoire de recherche rattaché à la Faculté de Médecine et de Pharmacie de Casablanca (FMPC) de l'Université Hassan II de Casablanca (UH2C), et affilié au CHU Ibn Rochd. Le laboratoire développe des solutions avancées basées sur l'intelligence artificielle pour l'analyse et l'exploitation des données cliniques.",
-    en: "Founded in 2024 in Casablanca, LITIAS is a research laboratory attached to the Faculty of Medicine and Pharmacy of Casablanca (FMPC) at Hassan II University of Casablanca (UH2C), and affiliated with CHU Ibn Rochd. The laboratory develops advanced AI-based solutions for the analysis and exploitation of clinical data."
+    fr: "Fondé en 2026 à Casablanca, le LITIAS est un laboratoire de recherche rattaché à la Faculté de Médecine et de Pharmacie de Casablanca (FMPC) de l'Université Hassan II de Casablanca (UH2C), et affilié au CHU Ibn Rochd. Le laboratoire développe des solutions avancées basées sur l'intelligence artificielle pour l'analyse et l'exploitation des données cliniques.",
+    en: "Founded in 2026 in Casablanca, LITIAS is a research laboratory attached to the Faculty of Medicine and Pharmacy of Casablanca (FMPC) at Hassan II University of Casablanca (UH2C), and affiliated with CHU Ibn Rochd. The laboratory develops advanced AI-based solutions for the analysis and exploitation of clinical data."
   },
   "about.mission.title":  { fr: "Mission",    en: "Mission" },
   "about.mission.desc": {
@@ -131,7 +131,7 @@ const translations = {
     en: "Our approach brings together researchers, clinicians, and data and AI engineers in a unique collaborative dynamic. This synergy enables the advancement of medicine through digital technologies."
   },
   "about.founded.label":  { fr: "Fondé en",       en: "Founded in" },
-  "about.founded.value":  { fr: "2024",            en: "2024" },
+  "about.founded.value":  { fr: "2026",            en: "2026" },
   "about.location.label": { fr: "Localisation",    en: "Location" },
   "about.location.value": { fr: "Casablanca, Maroc", en: "Casablanca, Morocco" },
 
@@ -270,8 +270,8 @@ const translations = {
   "footer.links.title":     { fr: "Liens rapides", en: "Quick Links" },
   "footer.contact.title":   { fr: "Contact",       en: "Contact" },
   "footer.rights": {
-    fr: "© 2024 LITIAS. Tous droits réservés.",
-    en: "© 2024 LITIAS. All rights reserved."
+    fr: "© 2026 LITIAS. Tous droits réservés.",
+    en: "© 2026 LITIAS. All rights reserved."
   },
   "footer.affiliation": {
     fr: "FMPC – Université Hassan II de Casablanca | CHU Ibn Rochd",

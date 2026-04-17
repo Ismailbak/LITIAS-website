@@ -334,10 +334,10 @@ p:last-child {
 /* Mobile Menu */
 .nav-menu {
   position: fixed;
-  top: var(--nav-height);
+  top: 100%;
   left: 0;
   right: 0;
-  bottom: 0;
+  height: calc(100dvh - var(--nav-height));
   background: var(--white);
   display: flex;
   flex-direction: column;
@@ -429,8 +429,8 @@ p:last-child {
 }
 
 .hero__logo {
-  width: 100px;
-  height: 100px;
+  width: 150px;
+  height: 150px;
   margin: 0 auto var(--space-xl);
   animation: fadeInDown 0.8s ease;
 }
@@ -988,17 +988,44 @@ p:last-child {
 }
 
 /* =============================================
-   14. Institutions
+   14. Institutions (Carousel)
    ============================================= */
-.institutions {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
+.institutions-carousel-wrapper {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  /* Add subtle fade at edges */
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.institutions-carousel {
+  display: flex !important;
+  width: max-content !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
   align-items: center;
-  text-align: center;
+  gap: var(--space-lg);
+  padding: var(--space-sm) var(--space-xs) var(--space-lg) var(--space-xs);
+  animation: scroll-carousel 30s linear infinite;
+}
+
+.institutions-carousel:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-carousel {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Translate exactly half of the content width (since it's duplicated) minus half gap */
+    transform: translateX(calc(-50% - (var(--space-lg) / 2)));
+  }
 }
 
 .institution-badge {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -1009,6 +1036,14 @@ p:last-child {
   font-weight: 500;
   color: var(--text-heading);
   font-size: var(--font-size-sm);
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.institution-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 /* =============================================
@@ -1218,8 +1253,8 @@ body.menu-open {
   }
 
   .hero__logo {
-    width: 120px;
-    height: 120px;
+    width: 180px;
+    height: 180px;
   }
 
   .contact-grid {
@@ -1235,11 +1270,7 @@ body.menu-open {
     justify-content: space-between;
   }
 
-  .institutions {
-    flex-direction: row;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
+
 
   .map-container {
     height: 350px;
@@ -1316,8 +1347,8 @@ body.menu-open {
    ============================================= */
 @media (min-width: 1200px) {
   .hero__logo {
-    width: 140px;
-    height: 140px;
+    width: 210px;
+    height: 210px;
   }
 }
 

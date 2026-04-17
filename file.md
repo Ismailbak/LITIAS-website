@@ -59,7 +59,7 @@ Cette approche interdisciplinaire permet de faire progresser la médecine grâce
 
 ## Information générale
 
-* **Fondation** : 2024
+* **Fondation** : 2026
 * **Localisation** : Casablanca, Maroc
 
 ---
