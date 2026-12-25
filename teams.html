@@ -5,148 +5,148 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Équipe — LITIAS</title>
-  <meta name="description" content="L'équipe du LITIAS : Dr. Samy Housbane, directeur du laboratoire, ses doctorants et ses équipes de recherche.">
-  <meta name="theme-color" content="#050b18">
+  <meta name="description" content="L'équipe du LITIAS : Dr. Samy Housbane, directeur du laboratoire, trois doctorants et trois équipes de recherche.">
+  <meta name="theme-color" content="#f3f0e8">
   <meta property="og:title" content="Équipe — LITIAS">
-  <meta property="og:description" content="L'équipe du LITIAS : Dr. Samy Housbane, directeur du laboratoire, ses doctorants et ses équipes de recherche.">
+  <meta property="og:description" content="L'équipe du LITIAS : Dr. Samy Housbane, directeur du laboratoire, trois doctorants et trois équipes de recherche.">
   <meta property="og:image" content="assets/images/linekdin_banner.png">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body data-page="teams">
   <a class="skip-link" href="#main" data-i18n="common.skip">Aller au contenu</a>
-  <div class="loader" aria-hidden="true"><div class="loader__mark"><img src="assets/images/logo.png" alt=""></div></div>
-  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="mono topbar__long" data-i18n="common.topbar">FMPC · Université Hassan II de Casablanca · CHU Ibn Rochd</span>
+      <span class="mono topbar__short">FMPC · UH2C · CHU Ibn Rochd</span>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button class="lang__btn active" data-lang="fr" aria-pressed="true">FR</button>
+        <button class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
 
   <header class="nav">
     <div class="container nav__inner">
-      <a href="index.html" class="nav__brand" aria-label="LITIAS">
-        <span class="nav__badge"><img src="assets/images/logo.png" alt=""></span>
-        <span class="nav__name">LITIAS</span>
+      <a href="index.html" class="brand" aria-label="LITIAS">
+        <img src="assets/images/logo.png" alt="" width="30" height="35">
+        <span class="brand__name">LITIAS</span>
+        <span class="brand__full" data-i18n="common.fullname">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé</span>
       </a>
       <nav class="nav__links" aria-label="Navigation">
         <a href="index.html" class="nav__link" data-nav="home" data-i18n="nav.home">Accueil</a>
-        <a href="about.html" class="nav__link" data-nav="about" data-i18n="nav.about">À propos</a>
-        <a href="teams.html" class="nav__link" data-nav="teams" data-i18n="nav.teams">Équipes</a>
+        <a href="about.html" class="nav__link" data-nav="about" data-i18n="nav.about">Le laboratoire</a>
+        <a href="teams.html" class="nav__link" data-nav="teams" data-i18n="nav.teams">Équipe</a>
         <a href="publications.html" class="nav__link" data-nav="publications" data-i18n="nav.publications">Publications</a>
         <a href="blog.html" class="nav__link" data-nav="blog" data-i18n="nav.blog">Actualités</a>
         <a href="contact.html" class="nav__link" data-nav="contact" data-i18n="nav.contact">Contact</a>
       </nav>
-      <div class="nav__actions">
-        <div class="lang-toggle" role="group" aria-label="Langue / Language">
-          <button class="lang-toggle__btn active" data-lang="fr" aria-pressed="true">FR</button>
-          <button class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-        <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-      </div>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span data-i18n="common.menu">Menu</span></button>
     </div>
   </header>
 
-  <div class="drawer" id="drawer" aria-hidden="true">
-    <a href="index.html" class="drawer__link" data-nav="home"><small>01</small><span data-i18n="nav.home">Accueil</span></a>
-    <a href="about.html" class="drawer__link" data-nav="about"><small>02</small><span data-i18n="nav.about">À propos</span></a>
-    <a href="teams.html" class="drawer__link" data-nav="teams"><small>03</small><span data-i18n="nav.teams">Équipes</span></a>
-    <a href="publications.html" class="drawer__link" data-nav="publications"><small>04</small><span data-i18n="nav.publications">Publications</span></a>
-    <a href="blog.html" class="drawer__link" data-nav="blog"><small>05</small><span data-i18n="nav.blog">Actualités</span></a>
-    <a href="contact.html" class="drawer__link" data-nav="contact"><small>06</small><span data-i18n="nav.contact">Contact</span></a>
-  </div>
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Navigation">
+    <a href="index.html" class="menu__link" data-nav="home"><small>01</small><span data-i18n="nav.home">Accueil</span></a>
+    <a href="about.html" class="menu__link" data-nav="about"><small>02</small><span data-i18n="nav.about">Le laboratoire</span></a>
+    <a href="teams.html" class="menu__link" data-nav="teams"><small>03</small><span data-i18n="nav.teams">Équipe</span></a>
+    <a href="publications.html" class="menu__link" data-nav="publications"><small>04</small><span data-i18n="nav.publications">Publications</span></a>
+    <a href="blog.html" class="menu__link" data-nav="blog"><small>05</small><span data-i18n="nav.blog">Actualités</span></a>
+    <a href="contact.html" class="menu__link" data-nav="contact"><small>06</small><span data-i18n="nav.contact">Contact</span></a>
+  </nav>
 
   <main id="main">
-    <section class="hero hero--page">
-      <div class="hero__canvas" data-scene="network"></div>
+    <section class="hero">
       <div class="container">
-        <div class="hero__content">
-          <nav class="breadcrumb" aria-label="Breadcrumb" data-hero style="--d:.1s"><a href="index.html" data-i18n="nav.home">Accueil</a><span aria-hidden="true">/</span><span data-i18n="nav.teams">Équipes</span></nav>
-          <h1 class="hero__title" data-hero style="--d:.2s" data-i18n="teams.hero.title">L'équipe</h1>
-          <p class="hero__slogan" data-hero style="--d:.4s" data-i18n="teams.hero.subtitle">Les chercheurs et doctorants qui font avancer le LITIAS.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-
-        <article class="director" data-reveal="up">
-          <div class="avatar" aria-hidden="true">SH</div>
-          <div>
-            <p class="director__role" data-i18n="teams.director.role">Directeur du laboratoire</p>
-            <h2 class="director__name">Dr. Samy Housbane</h2>
-            <p class="director__lab" data-i18n="teams.director.desc">Dr. Samy Housbane dirige le LITIAS et pilote l'équipe Intelligence Artificielle en Santé.</p>
+        <div class="hero__grid">
+          <div data-reveal>
+            <p class="kicker"><b>LITIAS</b><span data-i18n="teams.kicker">Équipe</span></p>
+            <h1 class="page-title" data-i18n="teams.title">Les personnes du laboratoire.</h1>
+            <p class="standfirst" data-i18n="teams.standfirst">Une direction, trois doctorants et trois équipes de recherche.</p>
           </div>
-          <span class="director__tag" data-i18n="teams.director.tag">Nouveau directeur</span>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="section section--line">
-      <div class="container">
-        <div class="section-head" data-reveal="up">
-          <span class="eyebrow" data-i18n="teams.phd.eyebrow">Doctorants</span>
-          <h2 class="section-head__title" data-i18n="teams.phd.title">Nos doctorants</h2>
-          <p class="section-head__lead" data-i18n="teams.phd.lead">La nouvelle génération de chercheurs du laboratoire.</p>
-        </div>
-        <div class="grid grid--3" data-stagger>
-          <article class="card tilt person" data-reveal="up">
-            <div class="avatar" aria-hidden="true">IB</div>
-            <h3 class="person__name">Ismail Bakraoui</h3>
-            <p class="person__role" data-i18n="teams.phd.m">Doctorant</p>
-            <p class="person__meta">LITIAS · FMPC – UH2C</p>
-          </article>
-          <article class="card tilt person" data-reveal="up">
-            <div class="avatar" aria-hidden="true">KA</div>
-            <h3 class="person__name">Khaoula Achhoumate</h3>
-            <p class="person__role" data-i18n="teams.phd.f">Doctorante</p>
-            <p class="person__meta">LITIAS · FMPC – UH2C</p>
-          </article>
-          <article class="card tilt person" data-reveal="up">
-            <div class="avatar" aria-hidden="true">AA</div>
-            <h3 class="person__name">Aya Aafifi</h3>
-            <p class="person__role" data-i18n="teams.phd.f">Doctorante</p>
-            <p class="person__meta">LITIAS · FMPC – UH2C</p>
-          </article>
+        <figure class="figure" data-reveal>
+          <div class="figure__frame figure__frame--3d" data-scene="network">
+            <span class="figure__hint" data-i18n="common.drag">← glisser pour pivoter →</span>
+          </div>
+          <figcaption data-i18n="teams.fig" data-i18n-html><b>Fig. 1</b> — Réseau de neurones artificiels : couche d’entrée, couches cachées, couche de sortie (illustration).</figcaption>
+        </figure>
         </div>
       </div>
     </section>
 
-    <section class="section section--line">
+    <section class="sec">
       <div class="container">
-        <div class="section-head" data-reveal="up">
-          <span class="eyebrow" data-i18n="teams.axes.eyebrow">Recherche</span>
-          <h2 class="section-head__title" data-i18n="teams.axes.title">Équipes de recherche</h2>
-        </div>
-        <div class="team-list" data-stagger>
-          <article class="team-block" data-reveal="up">
-            <span class="team-block__index" style="color:var(--cyan)">01</span>
-            <div><h3 class="team-block__title" data-i18n="teams.team1.title">Intelligence Artificielle en Santé</h3><p class="team-block__domain" data-i18n="teams.team1.domain">Intelligence artificielle appliquée à la santé</p></div>
-            <p class="team-block__lead"><span data-i18n="teams.lead">Responsable</span><strong>Dr. Samy Housbane</strong></p>
-          </article>
-          <article class="team-block" data-reveal="up">
-            <span class="team-block__index" style="color:var(--green)">02</span>
-            <div><h3 class="team-block__title" data-i18n="teams.team2.title">Innovation Thérapeutique</h3><p class="team-block__domain" data-i18n="teams.team2.domain">Innovation thérapeutique, drug design et substances actives d'origine naturelle</p></div>
-            <p class="team-block__lead"><span data-i18n="teams.lead">Responsable</span><strong>Pr. Adnane Benmoussa</strong></p>
-          </article>
-          <article class="team-block" data-reveal="up">
-            <span class="team-block__index" style="color:var(--coral)">03</span>
-            <div><h3 class="team-block__title" data-i18n="teams.team3.title">Développement Pharmaceutique et Analytique</h3><p class="team-block__domain" data-i18n="teams.team3.domain">Développement pharmaceutique et analyse</p></div>
-            <p class="team-block__lead"><span data-i18n="teams.lead">Responsable</span><strong>Pr. Youssef Khayati</strong></p>
-          </article>
+        <div class="sec__inner">
+          <header class="sec__head" data-reveal>
+            <span class="sec__num">01</span>
+            <h2 class="sec__title" data-i18n="teams.s1">Direction</h2>
+          </header>
+          <div class="sec__body">
+            <div class="director" data-reveal>
+              <p class="director__label"><span data-i18n="director.label">Directeur du laboratoire</span> &nbsp;<span class="tag" data-i18n="director.tag">Nouveau directeur</span></p>
+              <h3 class="director__name">Dr. Samy Housbane</h3>
+              <p class="director__desc" data-i18n="director.desc">Dr. Samy Housbane dirige le LITIAS et l'équipe Intelligence artificielle en santé.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="sec">
       <div class="container">
-        <div class="cta" data-reveal="scale">
-          <div class="cta__grid" aria-hidden="true"></div>
-          <h2 class="cta__title" data-i18n="teams.join.title">Envie de rejoindre le LITIAS ?</h2>
-          <p class="cta__text" data-i18n="teams.join.desc">Doctorat, stage de recherche ou collaboration : écrivez-nous.</p>
-          <a href="contact.html" class="btn btn--primary" data-magnetic><span data-i18n="common.contact">Nous contacter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="sec__inner">
+          <header class="sec__head" data-reveal>
+            <span class="sec__num">02</span>
+            <h2 class="sec__title" data-i18n="teams.s2">Doctorants</h2>
+          </header>
+          <div class="sec__body">
+            <div class="people" data-stagger>
+              <div class="person" data-reveal><h3 class="person__name">Ismail Bakraoui</h3><p class="person__role" data-i18n="phd.m">Doctorant</p></div>
+              <div class="person" data-reveal><h3 class="person__name">Khaoula Achhoumate</h3><p class="person__role" data-i18n="phd.f">Doctorante</p></div>
+              <div class="person" data-reveal><h3 class="person__name">Aya Aafifi</h3><p class="person__role" data-i18n="phd.f">Doctorante</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="container">
+        <div class="sec__inner">
+          <header class="sec__head" data-reveal>
+            <span class="sec__num">03</span>
+            <h2 class="sec__title" data-i18n="teams.s3">Équipes de recherche</h2>
+          </header>
+          <div class="sec__body">
+            <div class="rows" data-stagger>
+              <div class="row row--3" data-reveal><span class="row__n">3.1</span><h3 class="row__title" data-i18n="team1.t">Intelligence artificielle en santé</h3><p class="row__desc" data-i18n="team1.d">Intelligence artificielle appliquée à la santé.</p><p class="row__aside"><span data-i18n="teams.lead">Responsable</span><b>Dr. Samy Housbane</b></p></div>
+              <div class="row row--3" data-reveal><span class="row__n">3.2</span><h3 class="row__title" data-i18n="team2.t">Innovation thérapeutique</h3><p class="row__desc" data-i18n="team2.d">Innovation thérapeutique, drug design et substances actives d'origine naturelle.</p><p class="row__aside"><span data-i18n="teams.lead">Responsable</span><b>Pr. Adnane Benmoussa</b></p></div>
+              <div class="row row--3" data-reveal><span class="row__n">3.3</span><h3 class="row__title" data-i18n="team3.t">Développement pharmaceutique et analytique</h3><p class="row__desc" data-i18n="team3.d">Développement pharmaceutique et analyse.</p><p class="row__aside"><span data-i18n="teams.lead">Responsable</span><b>Pr. Youssef Khayati</b></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="container">
+        <div class="sec__inner">
+          <header class="sec__head" data-reveal>
+            <span class="sec__num">04</span>
+            <h2 class="sec__title" data-i18n="teams.s4">Nous rejoindre</h2>
+          </header>
+          <div class="sec__body">
+            <div class="note" data-reveal>
+              <h3 data-i18n="teams.join.t">Thèse, stage de recherche, collaboration</h3>
+              <p data-i18n="teams.join.d">Le laboratoire étudie les candidatures et propositions de collaboration. Présentez votre projet par email.</p>
+              <a class="btn" href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -154,36 +154,30 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="footer__big" aria-hidden="true">LITIAS</div>
       <div class="footer__grid">
         <div>
-          <a href="index.html" class="nav__brand" aria-label="LITIAS">
-            <span class="nav__badge"><img src="assets/images/logo.png" alt=""></span>
-            <span class="nav__name">LITIAS</span>
-          </a>
-          <p class="footer__desc" data-i18n="footer.desc">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé — FMPC, Université Hassan II de Casablanca.</p>
+          <p class="footer__name">LITIAS</p>
+          <p class="footer__desc" data-i18n="common.fullname">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé</p>
         </div>
         <div>
-          <h2 class="footer__title" data-i18n="footer.nav">Navigation</h2>
+          <h2 data-i18n="footer.nav">Pages</h2>
           <div class="footer__links">
             <a href="index.html" data-i18n="nav.home">Accueil</a>
-            <a href="about.html" data-i18n="nav.about">À propos</a>
-            <a href="teams.html" data-i18n="nav.teams">Équipes</a>
+            <a href="about.html" data-i18n="nav.about">Le laboratoire</a>
+            <a href="teams.html" data-i18n="nav.teams">Équipe</a>
             <a href="publications.html" data-i18n="nav.publications">Publications</a>
             <a href="blog.html" data-i18n="nav.blog">Actualités</a>
             <a href="contact.html" data-i18n="nav.contact">Contact</a>
           </div>
         </div>
         <div>
-          <h2 class="footer__title" data-i18n="footer.contact">Contact</h2>
-          <div class="footer__contact">
-            <a href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma</a>
-            <span>FMPC · CHU Ibn Rochd, Casablanca</span>
-          </div>
+          <h2 data-i18n="footer.contact">Contact</h2>
+          <p><a class="link" href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma</a></p>
+          <p class="muted">FMPC · CHU Ibn Rochd, Casablanca</p>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span>© <span data-year>2026</span> LITIAS. <span data-i18n="footer.rights">Tous droits réservés.</span></span>
+      <div class="footer__bottom mono">
+        <span>© <span data-year>2026</span> LITIAS</span>
         <span data-i18n="footer.affiliation">FMPC – Université Hassan II de Casablanca · CHU Ibn Rochd</span>
       </div>
     </div>

@@ -1,231 +1,258 @@
 /* ==========================================================================
    LITIAS — Internationalization (FR default, EN)
-   Mark elements with data-i18n="key". Use data-i18n-html to allow <br>.
+   data-i18n="key" sets textContent; add data-i18n-html to allow <em>/<b>/<br>.
    ========================================================================== */
 
 var translations = {
 
-  // ---------- Navigation & shared ----------
-  "nav.home":         { fr: "Accueil",       en: "Home" },
-  "nav.about":        { fr: "À propos",      en: "About" },
-  "nav.teams":        { fr: "Équipes",       en: "Teams" },
-  "nav.publications": { fr: "Publications",  en: "Publications" },
-  "nav.blog":         { fr: "Actualités",    en: "News" },
-  "nav.contact":      { fr: "Contact",       en: "Contact" },
-  "common.scroll":    { fr: "Défiler",       en: "Scroll" },
+  // ---------- Shared ----------
+  "nav.home":         { fr: "Accueil",      en: "Home" },
+  "nav.about":        { fr: "Le laboratoire", en: "The laboratory" },
+  "nav.teams":        { fr: "Équipe",       en: "People" },
+  "nav.publications": { fr: "Publications", en: "Publications" },
+  "nav.blog":         { fr: "Actualités",   en: "News" },
+  "nav.contact":      { fr: "Contact",      en: "Contact" },
   "common.skip":      { fr: "Aller au contenu", en: "Skip to content" },
-  "common.founded":   { fr: "Fondé en 2026", en: "Founded in 2026" },
-  "common.contact":   { fr: "Nous contacter", en: "Contact us" },
+  "common.menu":      { fr: "Menu",   en: "Menu" },
+  "common.close":     { fr: "Fermer", en: "Close" },
+  "common.topbar":    { fr: "FMPC · Université Hassan II de Casablanca · CHU Ibn Rochd", en: "FMPC · Hassan II University of Casablanca · CHU Ibn Rochd" },
+  "common.fullname":  { fr: "Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé", en: "Laboratory of Therapeutic Innovation and Artificial Intelligence in Health" },
+  "common.drag":      { fr: "← glisser pour pivoter →", en: "← drag to rotate →" },
+  "common.contact":   { fr: "Écrire au laboratoire", en: "Write to the laboratory" },
+
+  "meta.parent":      { fr: "Rattachement", en: "Attached to" },
+  "meta.hospital":    { fr: "Affiliation",  en: "Affiliation" },
+  "meta.director":    { fr: "Direction",    en: "Director" },
+  "meta.founded":     { fr: "Fondation",    en: "Founded" },
+  "meta.location":    { fr: "Localisation", en: "Location" },
+  "meta.location.v":  { fr: "Casablanca, Maroc", en: "Casablanca, Morocco" },
 
   // ---------- Home ----------
-  "home.hero.labname": {
-    fr: "Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé",
-    en: "Laboratory of Therapeutic Innovation and Artificial Intelligence in Health"
+  "home.kicker": { fr: "Laboratoire de recherche — Casablanca, depuis 2026", en: "Research laboratory — Casablanca, since 2026" },
+  "home.headline": {
+    fr: "Innover en santé grâce à l'<em>intelligence artificielle</em> et aux données cliniques.",
+    en: "Innovating in healthcare through <em>artificial intelligence</em> and clinical data."
   },
-  "home.hero.slogan": {
-    fr: "Innover en santé grâce à l'intelligence artificielle et aux données cliniques.",
-    en: "Innovating in healthcare through artificial intelligence and clinical data."
+  "home.standfirst": {
+    fr: "Rattaché à la Faculté de Médecine et de Pharmacie de Casablanca et affilié au CHU Ibn Rochd, le LITIAS réunit chercheurs, cliniciens et ingénieurs autour des données de santé.",
+    en: "Attached to the Faculty of Medicine and Pharmacy of Casablanca and affiliated with CHU Ibn Rochd, LITIAS brings researchers, clinicians and engineers together around health data."
   },
-  "home.hero.cta1": { fr: "Découvrir nos recherches", en: "Explore our research" },
-  "home.hero.cta2": { fr: "Voir les actualités",      en: "See the news" },
-
-  "home.stats.founded": { fr: "Année de fondation",   en: "Year founded" },
-  "home.stats.teams":   { fr: "Équipes de recherche", en: "Research teams" },
-  "home.stats.phd":     { fr: "Doctorants",           en: "PhD students" },
-  "home.stats.domains": { fr: "Domaines d'expertise", en: "Areas of expertise" },
-
-  "home.mission.eyebrow": { fr: "Mission", en: "Mission" },
-  "home.mission.title":   { fr: "Ce qui nous anime", en: "What drives us" },
-  "home.mission.lead": {
-    fr: "En combinant expertise médicale et ingénierie des données, le LITIAS fait progresser la recherche en santé.",
-    en: "By combining medical expertise and data engineering, LITIAS moves health research forward."
+  "home.cta.domains": { fr: "Domaines de recherche", en: "Research areas" },
+  "home.cta.news":    { fr: "Journée doctorale 2026", en: "Doctoral Day 2026" },
+  "home.fig1": {
+    fr: "<b>Fig. 1</b> — Double hélice d'ADN, modèle 3D interactif. Faites glisser pour la faire pivoter.",
+    en: "<b>Fig. 1</b> — DNA double helix, interactive 3D model. Drag to rotate it."
   },
-  "home.mission.1.title": { fr: "IA appliquée à la santé", en: "AI for healthcare" },
-  "home.mission.1.text":  { fr: "Développer des solutions d'intelligence artificielle appliquées à la santé.", en: "Develop artificial intelligence solutions applied to healthcare." },
-  "home.mission.2.title": { fr: "Décision médicale", en: "Medical decisions" },
-  "home.mission.2.text":  { fr: "Exploiter les données cliniques pour améliorer la prise de décision médicale.", en: "Leverage clinical data to improve medical decision-making." },
-  "home.mission.3.title": { fr: "Dossier Patient Informatisé", en: "Electronic Health Records" },
-  "home.mission.3.text":  { fr: "Optimiser les systèmes de Dossier Patient Informatisé (DPI).", en: "Optimize Electronic Health Record (EHR) systems." },
-  "home.mission.4.title": { fr: "IA éthique", en: "Ethical AI" },
-  "home.mission.4.text":  { fr: "Promouvoir une IA médicale éthique, sécurisée et responsable.", en: "Promote ethical, secure and responsible medical AI." },
+  "fig.backbone": { fr: "A · squelette sucre-phosphate", en: "A · sugar-phosphate backbone" },
+  "fig.pair":     { fr: "B · paire de bases", en: "B · base pair" },
+  "fig.axis":     { fr: "C · axe de l'hélice", en: "C · helix axis" },
 
-  "home.expertise.eyebrow": { fr: "Expertise", en: "Expertise" },
-  "home.expertise.title":   { fr: "Domaines d'expertise", en: "Areas of expertise" },
-  "home.expertise.1.title": { fr: "Intelligence Artificielle en Santé", en: "Artificial Intelligence in Health" },
-  "home.expertise.1.desc":  { fr: "Algorithmes d'apprentissage profond et modèles prédictifs pour le diagnostic et le pronostic.", en: "Deep learning algorithms and predictive models for diagnosis and prognosis." },
-  "home.expertise.2.title": { fr: "Analyse des Données Cliniques", en: "Clinical Data Analysis" },
-  "home.expertise.2.desc":  { fr: "Extraction de connaissances et analyse statistique avancée des données de santé.", en: "Knowledge extraction and advanced statistical analysis of health data." },
-  "home.expertise.3.title": { fr: "Systèmes de Santé Numériques", en: "Digital Health Systems" },
-  "home.expertise.3.desc":  { fr: "Conception et optimisation de plateformes numériques pour les établissements de santé.", en: "Design and optimization of digital platforms for healthcare institutions." },
-  "home.expertise.4.title": { fr: "Dossier Patient Informatisé", en: "Electronic Health Records" },
-  "home.expertise.4.desc":  { fr: "Interopérabilité, structuration et exploitation intelligente des DPI.", en: "Interoperability, structuring and intelligent use of EHRs." },
-  "home.expertise.5.title": { fr: "Aide à la Décision Clinique", en: "Clinical Decision Support" },
-  "home.expertise.5.desc":  { fr: "Outils d'aide à la décision basés sur l'IA pour les professionnels de santé.", en: "AI-based decision support tools for healthcare professionals." },
-
-  "home.vision.eyebrow": { fr: "Vision", en: "Vision" },
-  "home.vision.desc": {
+  "home.s1": { fr: "Mission", en: "Mission" },
+  "home.s1.lead": {
+    fr: "En combinant expertise médicale et ingénierie des données, le laboratoire vise à améliorer la recherche en santé.",
+    en: "By combining medical expertise and data engineering, the laboratory aims to improve health research."
+  },
+  "home.m1.title": { fr: "IA appliquée à la santé", en: "AI applied to health" },
+  "home.m1.text":  { fr: "Développer des solutions d'intelligence artificielle appliquées à la santé.", en: "Develop artificial intelligence solutions applied to healthcare." },
+  "home.m2.title": { fr: "Décision médicale", en: "Medical decisions" },
+  "home.m2.text":  { fr: "Exploiter les données cliniques pour améliorer la prise de décision médicale.", en: "Use clinical data to improve medical decision-making." },
+  "home.m3.title": { fr: "Dossier Patient Informatisé", en: "Electronic Health Records" },
+  "home.m3.text":  { fr: "Optimiser les systèmes de Dossier Patient Informatisé (DPI).", en: "Optimise Electronic Health Record (EHR) systems." },
+  "home.m4.title": { fr: "Une IA responsable", en: "Responsible AI" },
+  "home.m4.text":  { fr: "Promouvoir une IA médicale éthique, sécurisée et responsable.", en: "Promote ethical, secure and responsible medical AI." },
+  "vision.text": {
     fr: "Transformer les données cliniques en avancées biomédicales majeures, et faire du laboratoire un acteur clé de l'innovation en santé numérique au Maroc et à l'international.",
     en: "Transform clinical data into major biomedical advances, and make the laboratory a key player in digital health innovation in Morocco and internationally."
   },
+  "vision.cite": { fr: "— Vision du laboratoire", en: "— The laboratory's vision" },
 
-  "home.approach.eyebrow": { fr: "Approche", en: "Approach" },
-  "home.approach.title":   { fr: "Trois expertises, une même orbite", en: "Three kinds of expertise, one orbit" },
-  "home.approach.desc": {
-    fr: "Le laboratoire réunit chercheurs, cliniciens et ingénieurs IA pour faire progresser la médecine grâce aux technologies numériques.",
-    en: "The laboratory brings researchers, clinicians and AI engineers together to advance medicine through digital technologies."
+  "home.s2": { fr: "Domaines de recherche", en: "Research areas" },
+  "d1.title": { fr: "Intelligence artificielle en santé", en: "Artificial intelligence in health" },
+  "d1.desc":  { fr: "Apprentissage profond et modèles prédictifs pour le diagnostic et le pronostic.", en: "Deep learning and predictive models for diagnosis and prognosis." },
+  "d2.title": { fr: "Analyse des données cliniques", en: "Clinical data analysis" },
+  "d2.desc":  { fr: "Extraction de connaissances et analyse statistique avancée des données de santé.", en: "Knowledge extraction and advanced statistical analysis of health data." },
+  "d3.title": { fr: "Systèmes de santé numériques", en: "Digital health systems" },
+  "d3.desc":  { fr: "Conception et optimisation de plateformes numériques pour les établissements de santé.", en: "Design and optimisation of digital platforms for healthcare institutions." },
+  "d4.title": { fr: "Dossier Patient Informatisé", en: "Electronic Health Records" },
+  "d4.desc":  { fr: "Interopérabilité, structuration et exploitation des DPI.", en: "Interoperability, structuring and use of EHRs." },
+  "d5.title": { fr: "Aide à la décision clinique", en: "Clinical decision support" },
+  "d5.desc":  { fr: "Outils d'aide à la décision fondés sur l'IA pour les professionnels de santé.", en: "AI-based decision support tools for healthcare professionals." },
+
+  "home.s3": { fr: "Équipe", en: "People" },
+  "home.s3.more": { fr: "L'équipe et les axes de recherche", en: "People and research teams" },
+
+  "home.s4": { fr: "Actualités", en: "News" },
+  "home.fig2": {
+    fr: "<b>Fig. 2</b> — Signature de conventions lors de la Journée doctorale, EMSI Tanger.",
+    en: "<b>Fig. 2</b> — Signing of agreements at the Doctoral Day, EMSI Tangier."
   },
-  "home.approach.1.title": { fr: "Chercheurs",    en: "Researchers" },
-  "home.approach.1.desc":  { fr: "Excellence académique et rigueur scientifique.", en: "Academic excellence and scientific rigor." },
-  "home.approach.2.title": { fr: "Cliniciens",    en: "Clinicians" },
-  "home.approach.2.desc":  { fr: "Expertise médicale et compréhension des besoins cliniques.", en: "Medical expertise and understanding of clinical needs." },
-  "home.approach.3.title": { fr: "Ingénieurs IA", en: "AI engineers" },
-  "home.approach.3.desc":  { fr: "Maîtrise technologique et innovation par les données.", en: "Technological mastery and data-driven innovation." },
 
-  "home.team.eyebrow": { fr: "L'équipe", en: "The team" },
-  "home.team.title":   { fr: "Une nouvelle direction, une nouvelle génération de chercheurs", en: "New leadership, a new generation of researchers" },
-  "home.team.lead": {
-    fr: "Le LITIAS est désormais dirigé par Dr. Samy Housbane, entouré de trois doctorants.",
-    en: "LITIAS is now led by Dr. Samy Housbane, together with three PhD students."
+  "home.s5": { fr: "Partenaires", en: "Partners" },
+  "p.fmpc":  { fr: "Faculté de rattachement", en: "Parent faculty" },
+  "p.chu":   { fr: "Hôpital universitaire", en: "University hospital" },
+  "p.uh2c":  { fr: "Université", en: "University" },
+  "p.emsi":  { fr: "École d'ingénieurs", en: "Engineering school" },
+  "p.lsia":  { fr: "Laboratoire partenaire", en: "Partner laboratory" },
+
+  "home.s6": { fr: "Contact", en: "Contact" },
+  "home.s6.text": {
+    fr: "Pour une collaboration, un projet de thèse ou un stage de recherche, écrivez au laboratoire.",
+    en: "For a collaboration, a PhD project or a research internship, write to the laboratory."
   },
-  "home.team.cta": { fr: "Rencontrer l'équipe", en: "Meet the team" },
 
-  "home.news.eyebrow": { fr: "Actualités", en: "News" },
-  "home.news.title":   { fr: "Retour en images", en: "Highlights" },
+  // ---------- People ----------
+  "director.label": { fr: "Directeur du laboratoire", en: "Laboratory director" },
+  "director.tag":   { fr: "Nouveau directeur", en: "New director" },
+  "director.desc": {
+    fr: "Dr. Samy Housbane dirige le LITIAS et l'équipe Intelligence artificielle en santé.",
+    en: "Dr. Samy Housbane leads LITIAS and its Artificial Intelligence in Health team."
+  },
+  "phd.m": { fr: "Doctorant", en: "PhD student" },
+  "phd.f": { fr: "Doctorante", en: "PhD student" },
 
-  "home.partners.eyebrow": { fr: "Écosystème", en: "Ecosystem" },
-  "home.partners.title":   { fr: "Institutions partenaires", en: "Partner institutions" },
-
-  "home.cta.title": { fr: "Construisons ensemble la santé de demain", en: "Let's build tomorrow's healthcare together" },
-  "home.cta.desc":  { fr: "Chercheurs, cliniciens, étudiants ou partenaires : découvrez comment collaborer avec le LITIAS.", en: "Researchers, clinicians, students or partners: find out how to work with LITIAS." },
-
-  // ---------- Doctoral Day (shared by home + blog) ----------
-  "event.dd.badge":   { fr: "En collaboration", en: "In collaboration" },
-  "event.dd.date":    { fr: "17–18 avril 2026 · EMSI Tanger", en: "17–18 April 2026 · EMSI Tangier" },
-  "event.dd.title":   { fr: "Journée doctorale — 2e édition", en: "Doctoral Day — 2nd edition" },
-  "event.dd.summary": {
+  // ---------- Doctoral Day ----------
+  "dd.kicker": { fr: "Événement · en collaboration", en: "Event · in collaboration" },
+  "dd.collab": { fr: "En collaboration", en: "In collaboration" },
+  "dd.date":   { fr: "17–18 avril 2026", en: "17–18 April 2026" },
+  "dd.place":  { fr: "EMSI Tanger", en: "EMSI Tangier" },
+  "dd.with":   { fr: "Avec l'ENSA", en: "With ENSA" },
+  "dd.title":  { fr: "Journée doctorale, deuxième édition", en: "Doctoral Day, second edition" },
+  "dd.dek": {
     fr: "Organisée par l'EMSI Tanger en collaboration avec l'ENSA : exposés des doctorants, session posters et signature de conventions.",
-    en: "Organised by EMSI Tangier in collaboration with ENSA: PhD student talks, a poster session and the signing of partnership agreements."
+    en: "Organised by EMSI Tangier in collaboration with ENSA: PhD student talks, a poster session and the signing of agreements."
   },
-  "event.dd.cta":     { fr: "Lire l'article et voir les photos", en: "Read the story and see the photos" },
-  "event.dd.p1": {
+  "dd.read": { fr: "Lire le compte rendu", en: "Read the report" },
+  "dd.p1": {
     fr: "Les 17 et 18 avril 2026 s'est tenue la deuxième édition de la Journée doctorale, organisée par l'EMSI Tanger en collaboration avec l'ENSA. Le LITIAS s'est associé à cette rencontre consacrée à la recherche doctorale.",
-    en: "On 17 and 18 April 2026, the second edition of the Doctoral Day was held, organised by EMSI Tangier in collaboration with ENSA. LITIAS joined this event dedicated to doctoral research."
+    en: "On 17 and 18 April 2026, the second edition of the Doctoral Day took place, organised by EMSI Tangier in collaboration with ENSA. LITIAS joined this event dedicated to doctoral research."
   },
-  "event.dd.p2": {
-    fr: "Au programme : exposés des doctorants, session posters et signature de conventions de partenariat — autant d'occasions d'échanger entre doctorants, enseignants-chercheurs et partenaires institutionnels.",
-    en: "On the programme: PhD student talks, a poster session and the signing of partnership agreements — many opportunities for exchange between PhD students, faculty researchers and institutional partners."
+  "dd.p2": {
+    fr: "Au programme : exposés des doctorants, session posters et signature de conventions cadres de partenariat, autant d'occasions d'échanger entre doctorants, enseignants-chercheurs et partenaires institutionnels.",
+    en: "The programme included PhD student talks, a poster session and the signing of framework partnership agreements, all occasions for exchange between PhD students, faculty researchers and institutional partners."
   },
-  "event.dd.h1.title": { fr: "Exposés des doctorants", en: "PhD student talks" },
-  "event.dd.h1.text":  { fr: "Présentation des travaux de recherche en cours.", en: "Presentations of ongoing research." },
-  "event.dd.h2.title": { fr: "Session posters", en: "Poster session" },
-  "event.dd.h2.text":  { fr: "Échanges directs autour des posters scientifiques.", en: "Direct discussions around scientific posters." },
-  "event.dd.h3.title": { fr: "Conventions", en: "Agreements" },
-  "event.dd.h3.text":  { fr: "Signature de conventions cadres de partenariat.", en: "Signing of framework partnership agreements." },
-  "event.dd.cap1": { fr: "Signature de conventions",                   en: "Signing of agreements" },
-  "event.dd.cap2": { fr: "Exposé scientifique",                        en: "Scientific talk" },
-  "event.dd.cap3": { fr: "Session posters",                            en: "Poster session" },
-  "event.dd.cap4": { fr: "Échanges autour des posters",                en: "Discussion around the posters" },
-  "event.dd.cap5": { fr: "Convention cadre de partenariat",            en: "Framework partnership agreement" },
+  "dd.h1.t": { fr: "Exposés", en: "Talks" },
+  "dd.h1.d": { fr: "Les doctorants présentent leurs travaux en cours.", en: "PhD students present their ongoing work." },
+  "dd.h2.t": { fr: "Posters", en: "Posters" },
+  "dd.h2.d": { fr: "Discussions directes autour des posters scientifiques.", en: "Direct discussions around scientific posters." },
+  "dd.h3.t": { fr: "Conventions", en: "Agreements" },
+  "dd.h3.d": { fr: "Signature de conventions cadres de partenariat.", en: "Signing of framework partnership agreements." },
+  "dd.f1": { fr: "<b>Fig. 1</b> — Signature de conventions.", en: "<b>Fig. 1</b> — Signing of agreements." },
+  "dd.f2": { fr: "<b>Fig. 2</b> — Exposé scientifique.", en: "<b>Fig. 2</b> — Scientific talk." },
+  "dd.f3": { fr: "<b>Fig. 3</b> — Session posters.", en: "<b>Fig. 3</b> — Poster session." },
+  "dd.f4": { fr: "<b>Fig. 4</b> — Échanges autour d'un poster.", en: "<b>Fig. 4</b> — Discussion around a poster." },
+  "dd.f5": { fr: "<b>Fig. 5</b> — Convention cadre de partenariat.", en: "<b>Fig. 5</b> — Framework partnership agreement." },
+  "dd.gallery": { fr: "Photographies", en: "Photographs" },
 
   // ---------- About ----------
-  "about.hero.title":    { fr: "À propos du LITIAS", en: "About LITIAS" },
-  "about.hero.subtitle": { fr: "Un laboratoire qui fait dialoguer médecine, données et intelligence artificielle.", en: "A laboratory where medicine, data and artificial intelligence meet." },
-  "about.history.eyebrow": { fr: "Histoire", en: "History" },
-  "about.history.title":   { fr: "Né à Casablanca, au cœur de l'hôpital universitaire", en: "Born in Casablanca, at the heart of the university hospital" },
-  "about.history.desc": {
-    fr: "Fondé en 2026, le LITIAS est un laboratoire de recherche rattaché à la Faculté de Médecine et de Pharmacie de Casablanca (FMPC) de l'Université Hassan II (UH2C) et affilié au CHU Ibn Rochd. Il développe des solutions avancées fondées sur l'intelligence artificielle pour l'analyse et l'exploitation des données cliniques.",
-    en: "Founded in 2026, LITIAS is a research laboratory attached to the Faculty of Medicine and Pharmacy of Casablanca (FMPC) at Hassan II University (UH2C) and affiliated with CHU Ibn Rochd. It develops advanced AI-based solutions for the analysis and use of clinical data."
+  "about.kicker": { fr: "Le laboratoire", en: "The laboratory" },
+  "about.title":  { fr: "Un laboratoire entre la clinique et les données.", en: "A laboratory between the clinic and the data." },
+  "about.standfirst": {
+    fr: "Fondé en 2026 à Casablanca, le LITIAS développe des méthodes d'intelligence artificielle pour l'analyse et l'exploitation des données cliniques.",
+    en: "Founded in 2026 in Casablanca, LITIAS develops artificial intelligence methods for the analysis and use of clinical data."
   },
-  "about.location.value": { fr: "Casablanca, Maroc", en: "Casablanca, Morocco" },
-  "about.location.label": { fr: "Localisation", en: "Location" },
-  "about.mission.title": { fr: "Mission", en: "Mission" },
-  "about.mission.desc": {
+  "about.fig": {
+    fr: "<b>Fig. 1</b> — Modèle moléculaire boules-et-bâtonnets (illustration). Faites glisser pour le faire pivoter.",
+    en: "<b>Fig. 1</b> — Ball-and-stick molecular model (illustration). Drag to rotate it."
+  },
+  "about.s1": { fr: "Présentation", en: "Overview" },
+  "about.s1.p1": {
+    fr: "Le LITIAS est un laboratoire de recherche rattaché à la Faculté de Médecine et de Pharmacie de Casablanca (FMPC) de l'Université Hassan II (UH2C), et affilié au CHU Ibn Rochd. Il développe des solutions avancées fondées sur l'intelligence artificielle pour l'analyse et l'exploitation des données cliniques.",
+    en: "LITIAS is a research laboratory attached to the Faculty of Medicine and Pharmacy of Casablanca (FMPC) at Hassan II University (UH2C), and affiliated with CHU Ibn Rochd. It develops advanced AI-based solutions for the analysis and use of clinical data."
+  },
+  "about.s2": { fr: "Mission et vision", en: "Mission and vision" },
+  "about.s2.p1": {
     fr: "En combinant expertise médicale et ingénierie des données, le laboratoire vise à améliorer la recherche en santé, optimiser l'utilisation du Dossier Patient Informatisé (DPI) et promouvoir des approches innovantes, éthiques et sécurisées.",
     en: "By combining medical expertise and data engineering, the laboratory aims to improve health research, optimise the use of Electronic Health Records (EHR) and promote innovative, ethical and secure approaches."
   },
-  "about.vision.title": { fr: "Vision", en: "Vision" },
-  "about.timeline.eyebrow": { fr: "Repères", en: "Milestones" },
-  "about.timeline.title":   { fr: "Les étapes clés", en: "Key milestones" },
-  "about.t1.date":  { fr: "2026", en: "2026" },
-  "about.t1.title": { fr: "Création du laboratoire", en: "The laboratory is founded" },
-  "about.t1.text":  { fr: "Le LITIAS voit le jour à Casablanca, au sein de la FMPC – UH2C, affilié au CHU Ibn Rochd.", en: "LITIAS is founded in Casablanca, within FMPC – UH2C, affiliated with CHU Ibn Rochd." },
-  "about.t2.date":  { fr: "Avril 2026", en: "April 2026" },
-  "about.t2.title": { fr: "Journée doctorale", en: "Doctoral Day" },
-  "about.t2.text":  { fr: "Le LITIAS s'associe à la 2e édition de la Journée doctorale, organisée par l'EMSI Tanger en collaboration avec l'ENSA.", en: "LITIAS joins the 2nd edition of the Doctoral Day, organised by EMSI Tangier in collaboration with ENSA." },
-  "about.t3.date":  { fr: "Aujourd'hui", en: "Today" },
-  "about.t3.title": { fr: "Nouvelle direction", en: "New leadership" },
-  "about.t3.text":  { fr: "Dr. Samy Housbane dirige le laboratoire, entouré de trois doctorants.", en: "Dr. Samy Housbane leads the laboratory, together with three PhD students." },
+  "about.s3": { fr: "Approche", en: "Approach" },
+  "about.s3.lead": {
+    fr: "Le laboratoire travaille à l'intersection de trois métiers.",
+    en: "The laboratory works where three professions meet."
+  },
+  "a1.t": { fr: "Chercheurs", en: "Researchers" },
+  "a1.d": { fr: "Rigueur scientifique et méthodologie de recherche.", en: "Scientific rigour and research methodology." },
+  "a2.t": { fr: "Cliniciens", en: "Clinicians" },
+  "a2.d": { fr: "Expertise médicale et connaissance des besoins cliniques.", en: "Medical expertise and knowledge of clinical needs." },
+  "a3.t": { fr: "Ingénieurs en données et IA", en: "Data and AI engineers" },
+  "a3.d": { fr: "Maîtrise des données et des méthodes d'apprentissage.", en: "Command of data and learning methods." },
+  "about.s4": { fr: "Repères", en: "Milestones" },
+  "t1.d": { fr: "2026", en: "2026" },
+  "t1.t": { fr: "Création du laboratoire à Casablanca, au sein de la FMPC – UH2C, affilié au CHU Ibn Rochd.", en: "The laboratory is founded in Casablanca, within FMPC – UH2C, affiliated with CHU Ibn Rochd." },
+  "t2.d": { fr: "Avril 2026", en: "April 2026" },
+  "t2.t": { fr: "Le LITIAS s'associe à la deuxième Journée doctorale, organisée par l'EMSI Tanger avec l'ENSA.", en: "LITIAS joins the second Doctoral Day, organised by EMSI Tangier with ENSA." },
+  "t3.d": { fr: "Aujourd'hui", en: "Today" },
+  "t3.t": { fr: "Dr. Samy Housbane dirige le laboratoire, qui accueille trois doctorants.", en: "Dr. Samy Housbane leads the laboratory, which hosts three PhD students." },
 
   // ---------- Teams ----------
-  "teams.hero.title":    { fr: "L'équipe", en: "The team" },
-  "teams.hero.subtitle": { fr: "Les chercheurs et doctorants qui font avancer le LITIAS.", en: "The researchers and PhD students moving LITIAS forward." },
-  "teams.director.role": { fr: "Directeur du laboratoire", en: "Laboratory Director" },
-  "teams.director.tag":  { fr: "Nouveau directeur", en: "New director" },
-  "teams.director.desc": {
-    fr: "Dr. Samy Housbane dirige le LITIAS et pilote l'équipe Intelligence Artificielle en Santé.",
-    en: "Dr. Samy Housbane leads LITIAS and heads the Artificial Intelligence in Health team."
+  "teams.kicker": { fr: "Équipe", en: "People" },
+  "teams.title":  { fr: "Les personnes du laboratoire.", en: "The people of the laboratory." },
+  "teams.standfirst": {
+    fr: "Une direction, trois doctorants et trois équipes de recherche.",
+    en: "One director, three PhD students and three research teams."
   },
-  "teams.phd.eyebrow": { fr: "Doctorants", en: "PhD students" },
-  "teams.phd.title":   { fr: "Nos doctorants", en: "Our PhD students" },
-  "teams.phd.lead":    { fr: "La nouvelle génération de chercheurs du laboratoire.", en: "The laboratory's new generation of researchers." },
-  "teams.phd.m":       { fr: "Doctorant", en: "PhD student" },
-  "teams.phd.f":       { fr: "Doctorante", en: "PhD student" },
-  "teams.axes.eyebrow": { fr: "Recherche", en: "Research" },
-  "teams.axes.title":   { fr: "Équipes de recherche", en: "Research teams" },
-  "teams.lead":         { fr: "Responsable", en: "Team lead" },
-  "teams.team1.title":  { fr: "Intelligence Artificielle en Santé", en: "Artificial Intelligence in Health" },
-  "teams.team1.domain": { fr: "Intelligence artificielle appliquée à la santé", en: "Artificial intelligence applied to healthcare" },
-  "teams.team2.title":  { fr: "Innovation Thérapeutique", en: "Therapeutic Innovation" },
-  "teams.team2.domain": { fr: "Innovation thérapeutique, drug design et substances actives d'origine naturelle", en: "Therapeutic innovation, drug design and natural active substances" },
-  "teams.team3.title":  { fr: "Développement Pharmaceutique et Analytique", en: "Pharmaceutical and Analytical Development" },
-  "teams.team3.domain": { fr: "Développement pharmaceutique et analyse", en: "Pharmaceutical development and analysis" },
-  "teams.join.title": { fr: "Envie de rejoindre le LITIAS ?", en: "Want to join LITIAS?" },
-  "teams.join.desc":  { fr: "Doctorat, stage de recherche ou collaboration : écrivez-nous.", en: "PhD, research internship or collaboration: get in touch." },
+  "teams.fig": {
+    fr: "<b>Fig. 1</b> — Réseau de neurones artificiels : couche d'entrée, couches cachées, couche de sortie (illustration).",
+    en: "<b>Fig. 1</b> — Artificial neural network: input layer, hidden layers, output layer (illustration)."
+  },
+  "teams.s1": { fr: "Direction", en: "Leadership" },
+  "teams.s2": { fr: "Doctorants", en: "PhD students" },
+  "teams.s3": { fr: "Équipes de recherche", en: "Research teams" },
+  "teams.lead": { fr: "Responsable", en: "Lead" },
+  "team1.t": { fr: "Intelligence artificielle en santé", en: "Artificial intelligence in health" },
+  "team1.d": { fr: "Intelligence artificielle appliquée à la santé.", en: "Artificial intelligence applied to healthcare." },
+  "team2.t": { fr: "Innovation thérapeutique", en: "Therapeutic innovation" },
+  "team2.d": { fr: "Innovation thérapeutique, drug design et substances actives d'origine naturelle.", en: "Therapeutic innovation, drug design and natural active substances." },
+  "team3.t": { fr: "Développement pharmaceutique et analytique", en: "Pharmaceutical and analytical development" },
+  "team3.d": { fr: "Développement pharmaceutique et analyse.", en: "Pharmaceutical development and analysis." },
+  "teams.s4": { fr: "Nous rejoindre", en: "Join us" },
+  "teams.join.t": { fr: "Thèse, stage de recherche, collaboration", en: "PhD, research internship, collaboration" },
+  "teams.join.d": { fr: "Le laboratoire étudie les candidatures et propositions de collaboration. Présentez votre projet par email.", en: "The laboratory considers applications and collaboration proposals. Describe your project by email." },
 
   // ---------- Publications ----------
-  "pub.hero.title":    { fr: "Publications", en: "Publications" },
-  "pub.hero.subtitle": { fr: "Nos contributions scientifiques et travaux de recherche.", en: "Our scientific contributions and research work." },
-  "pub.empty.title":   { fr: "Premières publications en préparation", en: "First publications in preparation" },
-  "pub.empty.text":    { fr: "Les travaux du laboratoire sont en cours. Les articles, communications et posters seront référencés ici dès leur parution.", en: "The laboratory's work is under way. Papers, talks and posters will be listed here as soon as they are published." },
-  "pub.axes.eyebrow":  { fr: "Thématiques", en: "Topics" },
-  "pub.axes.title":    { fr: "Ce sur quoi nous travaillons", en: "What we work on" },
+  "pub.kicker": { fr: "Publications", en: "Publications" },
+  "pub.title":  { fr: "Publications", en: "Publications" },
+  "pub.standfirst": { fr: "Articles, communications et posters du laboratoire.", en: "Papers, talks and posters from the laboratory." },
+  "pub.fig": {
+    fr: "<b>Fig. 1</b> — Double hélice d'ADN, modèle 3D interactif.",
+    en: "<b>Fig. 1</b> — DNA double helix, interactive 3D model."
+  },
+  "pub.s1": { fr: "Liste", en: "List" },
+  "pub.empty.t": { fr: "Aucune publication référencée pour l'instant", en: "No publications listed yet" },
+  "pub.empty.d": { fr: "Les travaux du laboratoire sont en cours. Les références seront ajoutées ici dès leur parution.", en: "The laboratory's work is under way. References will be added here as soon as they are published." },
+  "pub.s2": { fr: "Thématiques", en: "Topics" },
 
-  // ---------- Blog / News ----------
-  "blog.hero.title":    { fr: "Actualités", en: "News" },
-  "blog.hero.subtitle": { fr: "Événements, collaborations et temps forts du LITIAS.", en: "Events, collaborations and highlights from LITIAS." },
-  "blog.featured":      { fr: "À la une", en: "Featured" },
-  "blog.gallery.title": { fr: "Galerie photos", en: "Photo gallery" },
-  "blog.gallery.hint":  { fr: "Cliquez sur une photo pour l'agrandir.", en: "Click a photo to enlarge it." },
-  "blog.more.title":    { fr: "D'autres actualités arrivent", en: "More news is on the way" },
-  "blog.more.text":     { fr: "Soutenances, ateliers, publications et événements seront publiés ici.", en: "Defences, workshops, publications and events will be posted here." },
+  // ---------- Blog ----------
+  "blog.kicker": { fr: "Actualités", en: "News" },
+  "blog.title":  { fr: "Actualités", en: "News" },
+  "blog.standfirst": { fr: "Événements, collaborations et vie du laboratoire.", en: "Events, collaborations and laboratory life." },
+  "blog.s1": { fr: "À la une", en: "Featured" },
+  "blog.s2": { fr: "À venir", en: "Coming up" },
+  "blog.more.t": { fr: "Prochaines actualités", en: "Next updates" },
+  "blog.more.d": { fr: "Soutenances, séminaires et publications seront annoncés ici.", en: "Defences, seminars and publications will be announced here." },
 
   // ---------- Contact ----------
-  "contact.hero.title":    { fr: "Contact", en: "Contact" },
-  "contact.hero.subtitle": { fr: "Une question, un projet, une collaboration ? Parlons-en.", en: "A question, a project, a collaboration? Let's talk." },
-  "contact.info.title":    { fr: "Coordonnées", en: "Contact details" },
-  "contact.email.label":   { fr: "Email", en: "Email" },
-  "contact.address.label": { fr: "Adresse", en: "Address" },
-  "contact.address.value": {
+  "contact.kicker": { fr: "Contact", en: "Contact" },
+  "contact.title":  { fr: "Contact", en: "Contact" },
+  "contact.standfirst": { fr: "Pour toute question, collaboration ou candidature.", en: "For questions, collaborations or applications." },
+  "contact.s1": { fr: "Coordonnées", en: "Details" },
+  "contact.email": { fr: "Email", en: "Email" },
+  "contact.address": { fr: "Adresse", en: "Address" },
+  "contact.address.v": {
     fr: "Faculté de Médecine et de Pharmacie\nUniversité Hassan II de Casablanca\nCHU Ibn Rochd, Casablanca, Maroc",
     en: "Faculty of Medicine and Pharmacy\nHassan II University of Casablanca\nCHU Ibn Rochd, Casablanca, Morocco"
   },
-  "contact.form.title":   { fr: "Écrivez-nous", en: "Write to us" },
-  "contact.form.name":    { fr: "Nom complet", en: "Full name" },
-  "contact.form.email":   { fr: "Adresse email", en: "Email address" },
-  "contact.form.subject": { fr: "Sujet", en: "Subject" },
-  "contact.form.message": { fr: "Votre message", en: "Your message" },
-  "contact.form.submit":  { fr: "Envoyer le message", en: "Send message" },
-  "contact.form.note":    { fr: "Le bouton ouvre votre messagerie avec le message prérempli.", en: "The button opens your email app with the message pre-filled." },
-  "contact.map.title":    { fr: "Nous trouver", en: "Find us" },
+  "form.name": { fr: "Nom", en: "Name" },
+  "form.email": { fr: "Email", en: "Email" },
+  "form.subject": { fr: "Objet", en: "Subject" },
+  "form.message": { fr: "Message", en: "Message" },
+  "form.submit": { fr: "Préparer l'email", en: "Prepare the email" },
+  "form.note": { fr: "Le bouton ouvre votre messagerie avec le message prérempli ; rien n'est envoyé depuis ce site.", en: "The button opens your email app with the message pre-filled; nothing is sent from this site." },
+  "contact.s2": { fr: "Plan", en: "Map" },
+  "contact.fig": { fr: "<b>Fig. 1</b> — CHU Ibn Rochd, Casablanca.", en: "<b>Fig. 1</b> — CHU Ibn Rochd, Casablanca." },
 
   // ---------- Footer ----------
-  "footer.desc": {
-    fr: "Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé — FMPC, Université Hassan II de Casablanca.",
-    en: "Laboratory of Therapeutic Innovation and Artificial Intelligence in Health — FMPC, Hassan II University of Casablanca."
-  },
-  "footer.nav":         { fr: "Navigation", en: "Navigation" },
-  "footer.contact":     { fr: "Contact", en: "Contact" },
-  "footer.rights":      { fr: "Tous droits réservés.", en: "All rights reserved." },
+  "footer.nav": { fr: "Pages", en: "Pages" },
+  "footer.contact": { fr: "Contact", en: "Contact" },
   "footer.affiliation": { fr: "FMPC – Université Hassan II de Casablanca · CHU Ibn Rochd", en: "FMPC – Hassan II University of Casablanca · CHU Ibn Rochd" }
 };
 
@@ -243,17 +270,12 @@ function applyTranslations(lang) {
     if (el.hasAttribute('data-i18n-html')) el.innerHTML = t[lang].replace(/\n/g, '<br>');
     else el.textContent = t[lang];
   });
-  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
-    var t = translations[el.getAttribute('data-i18n-aria')];
-    if (t && t[lang]) el.setAttribute('aria-label', t[lang]);
-  });
   document.documentElement.setAttribute('lang', lang);
-  document.querySelectorAll('.lang-toggle__btn').forEach(function (btn) {
+  document.querySelectorAll('.lang__btn').forEach(function (btn) {
     var on = btn.getAttribute('data-lang') === lang;
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-pressed', String(on));
   });
-  document.dispatchEvent(new CustomEvent('i18n:applied', { detail: { lang: lang } }));
 }
 
 function setLang(lang) {
@@ -263,7 +285,7 @@ function setLang(lang) {
 
 function initI18n() {
   applyTranslations(getCurrentLang());
-  document.querySelectorAll('.lang-toggle__btn').forEach(function (btn) {
+  document.querySelectorAll('.lang__btn').forEach(function (btn) {
     btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang')); });
   });
 }

@@ -5,151 +5,144 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Publications — LITIAS</title>
-  <meta name="description" content="Publications et travaux de recherche du LITIAS.">
-  <meta name="theme-color" content="#050b18">
+  <meta name="description" content="Publications du LITIAS.">
+  <meta name="theme-color" content="#f3f0e8">
   <meta property="og:title" content="Publications — LITIAS">
-  <meta property="og:description" content="Publications et travaux de recherche du LITIAS.">
+  <meta property="og:description" content="Publications du LITIAS.">
   <meta property="og:image" content="assets/images/linekdin_banner.png">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body data-page="publications">
   <a class="skip-link" href="#main" data-i18n="common.skip">Aller au contenu</a>
-  <div class="loader" aria-hidden="true"><div class="loader__mark"><img src="assets/images/logo.png" alt=""></div></div>
-  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="mono topbar__long" data-i18n="common.topbar">FMPC · Université Hassan II de Casablanca · CHU Ibn Rochd</span>
+      <span class="mono topbar__short">FMPC · UH2C · CHU Ibn Rochd</span>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button class="lang__btn active" data-lang="fr" aria-pressed="true">FR</button>
+        <button class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
 
   <header class="nav">
     <div class="container nav__inner">
-      <a href="index.html" class="nav__brand" aria-label="LITIAS">
-        <span class="nav__badge"><img src="assets/images/logo.png" alt=""></span>
-        <span class="nav__name">LITIAS</span>
+      <a href="index.html" class="brand" aria-label="LITIAS">
+        <img src="assets/images/logo.png" alt="" width="30" height="35">
+        <span class="brand__name">LITIAS</span>
+        <span class="brand__full" data-i18n="common.fullname">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé</span>
       </a>
       <nav class="nav__links" aria-label="Navigation">
         <a href="index.html" class="nav__link" data-nav="home" data-i18n="nav.home">Accueil</a>
-        <a href="about.html" class="nav__link" data-nav="about" data-i18n="nav.about">À propos</a>
-        <a href="teams.html" class="nav__link" data-nav="teams" data-i18n="nav.teams">Équipes</a>
+        <a href="about.html" class="nav__link" data-nav="about" data-i18n="nav.about">Le laboratoire</a>
+        <a href="teams.html" class="nav__link" data-nav="teams" data-i18n="nav.teams">Équipe</a>
         <a href="publications.html" class="nav__link" data-nav="publications" data-i18n="nav.publications">Publications</a>
         <a href="blog.html" class="nav__link" data-nav="blog" data-i18n="nav.blog">Actualités</a>
         <a href="contact.html" class="nav__link" data-nav="contact" data-i18n="nav.contact">Contact</a>
       </nav>
-      <div class="nav__actions">
-        <div class="lang-toggle" role="group" aria-label="Langue / Language">
-          <button class="lang-toggle__btn active" data-lang="fr" aria-pressed="true">FR</button>
-          <button class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-        <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-      </div>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span data-i18n="common.menu">Menu</span></button>
     </div>
   </header>
 
-  <div class="drawer" id="drawer" aria-hidden="true">
-    <a href="index.html" class="drawer__link" data-nav="home"><small>01</small><span data-i18n="nav.home">Accueil</span></a>
-    <a href="about.html" class="drawer__link" data-nav="about"><small>02</small><span data-i18n="nav.about">À propos</span></a>
-    <a href="teams.html" class="drawer__link" data-nav="teams"><small>03</small><span data-i18n="nav.teams">Équipes</span></a>
-    <a href="publications.html" class="drawer__link" data-nav="publications"><small>04</small><span data-i18n="nav.publications">Publications</span></a>
-    <a href="blog.html" class="drawer__link" data-nav="blog"><small>05</small><span data-i18n="nav.blog">Actualités</span></a>
-    <a href="contact.html" class="drawer__link" data-nav="contact"><small>06</small><span data-i18n="nav.contact">Contact</span></a>
-  </div>
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Navigation">
+    <a href="index.html" class="menu__link" data-nav="home"><small>01</small><span data-i18n="nav.home">Accueil</span></a>
+    <a href="about.html" class="menu__link" data-nav="about"><small>02</small><span data-i18n="nav.about">Le laboratoire</span></a>
+    <a href="teams.html" class="menu__link" data-nav="teams"><small>03</small><span data-i18n="nav.teams">Équipe</span></a>
+    <a href="publications.html" class="menu__link" data-nav="publications"><small>04</small><span data-i18n="nav.publications">Publications</span></a>
+    <a href="blog.html" class="menu__link" data-nav="blog"><small>05</small><span data-i18n="nav.blog">Actualités</span></a>
+    <a href="contact.html" class="menu__link" data-nav="contact"><small>06</small><span data-i18n="nav.contact">Contact</span></a>
+  </nav>
 
   <main id="main">
-    <section class="hero hero--page">
-      <div class="hero__canvas" data-scene="molecule"></div>
+    <section class="hero">
       <div class="container">
-        <div class="hero__content">
-          <nav class="breadcrumb" aria-label="Breadcrumb" data-hero style="--d:.1s"><a href="index.html" data-i18n="nav.home">Accueil</a><span aria-hidden="true">/</span><span data-i18n="nav.publications">Publications</span></nav>
-          <h1 class="hero__title" data-hero style="--d:.2s" data-i18n="pub.hero.title">Publications</h1>
-          <p class="hero__slogan" data-hero style="--d:.4s" data-i18n="pub.hero.subtitle">Nos contributions scientifiques et travaux de recherche.</p>
+        <div class="hero__grid">
+          <div data-reveal>
+            <p class="kicker"><b>LITIAS</b><span data-i18n="pub.kicker">Publications</span></p>
+            <h1 class="page-title" data-i18n="pub.title">Publications</h1>
+            <p class="standfirst" data-i18n="pub.standfirst">Articles, communications et posters du laboratoire.</p>
+          </div>
+        <figure class="figure" data-reveal>
+          <div class="figure__frame figure__frame--3d" data-scene="helix">
+            <span class="figure__hint" data-i18n="common.drag">← glisser pour pivoter →</span>
+          </div>
+          <figcaption data-i18n="pub.fig" data-i18n-html><b>Fig. 1</b> — Double hélice d’ADN, modèle 3D interactif.</figcaption>
+        </figure>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="sec">
       <div class="container">
-        <div class="empty" data-reveal="up">
-          <div class="empty__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-          <h2 class="empty__title" data-i18n="pub.empty.title">Premières publications en préparation</h2>
-          <p class="empty__text" data-i18n="pub.empty.text">Les travaux du laboratoire sont en cours. Les articles, communications et posters seront référencés ici dès leur parution.</p>
-          <a href="contact.html" class="btn btn--ghost" data-magnetic><span data-i18n="common.contact">Nous contacter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="sec__inner">
+          <header class="sec__head" data-reveal>
+            <span class="sec__num">01</span>
+            <h2 class="sec__title" data-i18n="pub.s1">Liste</h2>
+          </header>
+          <div class="sec__body">
+            <div class="note" data-reveal>
+              <h3 data-i18n="pub.empty.t">Aucune publication référencée pour l'instant</h3>
+              <p data-i18n="pub.empty.d">Les travaux du laboratoire sont en cours. Les références seront ajoutées ici dès leur parution.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--line">
+    <section class="sec">
       <div class="container">
-        <div class="section-head" data-reveal="up">
-          <span class="eyebrow" data-i18n="pub.axes.eyebrow">Thématiques</span>
-          <h2 class="section-head__title" data-i18n="pub.axes.title">Ce sur quoi nous travaillons</h2>
+        <div class="sec__inner">
+          <header class="sec__head" data-reveal>
+            <span class="sec__num">02</span>
+            <h2 class="sec__title" data-i18n="pub.s2">Thématiques</h2>
+          </header>
+          <div class="sec__body">
+            <div class="rows" data-stagger>
+              <div class="row" data-reveal><span class="row__n">2.1</span><h3 class="row__title" data-i18n="d1.title">Intelligence artificielle en santé</h3><p class="row__desc" data-i18n="d1.desc">Apprentissage profond et modèles prédictifs pour le diagnostic et le pronostic.</p></div>
+              <div class="row" data-reveal><span class="row__n">2.2</span><h3 class="row__title" data-i18n="d2.title">Analyse des données cliniques</h3><p class="row__desc" data-i18n="d2.desc">Extraction de connaissances et analyse statistique avancée des données de santé.</p></div>
+              <div class="row" data-reveal><span class="row__n">2.3</span><h3 class="row__title" data-i18n="d3.title">Systèmes de santé numériques</h3><p class="row__desc" data-i18n="d3.desc">Conception et optimisation de plateformes numériques pour les établissements de santé.</p></div>
+              <div class="row" data-reveal><span class="row__n">2.4</span><h3 class="row__title" data-i18n="d4.title">Dossier Patient Informatisé</h3><p class="row__desc" data-i18n="d4.desc">Interopérabilité, structuration et exploitation des DPI.</p></div>
+              <div class="row" data-reveal><span class="row__n">2.5</span><h3 class="row__title" data-i18n="d5.title">Aide à la décision clinique</h3><p class="row__desc" data-i18n="d5.desc">Outils d'aide à la décision fondés sur l'IA pour les professionnels de santé.</p></div>
+            </div>
+          </div>
         </div>
-
-        <div class="bento" data-stagger>
-          <article class="card card--feature tilt" data-reveal="up" data-tilt="5">
-            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
-            <h3 class="card__title" data-i18n="home.expertise.1.title">Intelligence Artificielle en Santé</h3>
-            <p class="card__text" data-i18n="home.expertise.1.desc">Algorithmes d'apprentissage profond et modèles prédictifs pour le diagnostic et le pronostic.</p>
-          </article>
-          <article class="card card--feature tilt" data-reveal="up" data-tilt="5">
-            <div class="card__icon card__icon--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
-            <h3 class="card__title" data-i18n="home.expertise.2.title">Analyse des Données Cliniques</h3>
-            <p class="card__text" data-i18n="home.expertise.2.desc">Extraction de connaissances et analyse statistique avancée des données de santé.</p>
-          </article>
-          <article class="card tilt" data-reveal="up">
-            <div class="card__icon card__icon--violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 10h3l1.5-3 3 6 1.5-3h3"/></svg></div>
-            <h3 class="card__title" data-i18n="home.expertise.3.title">Systèmes de Santé Numériques</h3>
-            <p class="card__text" data-i18n="home.expertise.3.desc">Conception et optimisation de plateformes numériques pour les établissements de santé.</p>
-          </article>
-          <article class="card tilt" data-reveal="up">
-            <div class="card__icon card__icon--coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
-            <h3 class="card__title" data-i18n="home.expertise.4.title">Dossier Patient Informatisé</h3>
-            <p class="card__text" data-i18n="home.expertise.4.desc">Interopérabilité, structuration et exploitation intelligente des DPI.</p>
-          </article>
-          <article class="card tilt" data-reveal="up">
-            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
-            <h3 class="card__title" data-i18n="home.expertise.5.title">Aide à la Décision Clinique</h3>
-            <p class="card__text" data-i18n="home.expertise.5.desc">Outils d'aide à la décision basés sur l'IA pour les professionnels de santé.</p>
-          </article>
-        </div>
-
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <div class="footer__big" aria-hidden="true">LITIAS</div>
       <div class="footer__grid">
         <div>
-          <a href="index.html" class="nav__brand" aria-label="LITIAS">
-            <span class="nav__badge"><img src="assets/images/logo.png" alt=""></span>
-            <span class="nav__name">LITIAS</span>
-          </a>
-          <p class="footer__desc" data-i18n="footer.desc">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé — FMPC, Université Hassan II de Casablanca.</p>
+          <p class="footer__name">LITIAS</p>
+          <p class="footer__desc" data-i18n="common.fullname">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé</p>
         </div>
         <div>
-          <h2 class="footer__title" data-i18n="footer.nav">Navigation</h2>
+          <h2 data-i18n="footer.nav">Pages</h2>
           <div class="footer__links">
             <a href="index.html" data-i18n="nav.home">Accueil</a>
-            <a href="about.html" data-i18n="nav.about">À propos</a>
-            <a href="teams.html" data-i18n="nav.teams">Équipes</a>
+            <a href="about.html" data-i18n="nav.about">Le laboratoire</a>
+            <a href="teams.html" data-i18n="nav.teams">Équipe</a>
             <a href="publications.html" data-i18n="nav.publications">Publications</a>
             <a href="blog.html" data-i18n="nav.blog">Actualités</a>
             <a href="contact.html" data-i18n="nav.contact">Contact</a>
           </div>
         </div>
         <div>
-          <h2 class="footer__title" data-i18n="footer.contact">Contact</h2>
-          <div class="footer__contact">
-            <a href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma</a>
-            <span>FMPC · CHU Ibn Rochd, Casablanca</span>
-          </div>
+          <h2 data-i18n="footer.contact">Contact</h2>
+          <p><a class="link" href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma</a></p>
+          <p class="muted">FMPC · CHU Ibn Rochd, Casablanca</p>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span>© <span data-year>2026</span> LITIAS. <span data-i18n="footer.rights">Tous droits réservés.</span></span>
+      <div class="footer__bottom mono">
+        <span>© <span data-year>2026</span> LITIAS</span>
         <span data-i18n="footer.affiliation">FMPC – Université Hassan II de Casablanca · CHU Ibn Rochd</span>
       </div>
     </div>

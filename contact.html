@@ -6,109 +6,116 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — LITIAS</title>
   <meta name="description" content="Contacter le LITIAS — FMPC, Université Hassan II de Casablanca, CHU Ibn Rochd.">
-  <meta name="theme-color" content="#050b18">
+  <meta name="theme-color" content="#f3f0e8">
   <meta property="og:title" content="Contact — LITIAS">
   <meta property="og:description" content="Contacter le LITIAS — FMPC, Université Hassan II de Casablanca, CHU Ibn Rochd.">
   <meta property="og:image" content="assets/images/linekdin_banner.png">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body data-page="contact">
   <a class="skip-link" href="#main" data-i18n="common.skip">Aller au contenu</a>
-  <div class="loader" aria-hidden="true"><div class="loader__mark"><img src="assets/images/logo.png" alt=""></div></div>
-  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="mono topbar__long" data-i18n="common.topbar">FMPC · Université Hassan II de Casablanca · CHU Ibn Rochd</span>
+      <span class="mono topbar__short">FMPC · UH2C · CHU Ibn Rochd</span>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button class="lang__btn active" data-lang="fr" aria-pressed="true">FR</button>
+        <button class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
 
   <header class="nav">
     <div class="container nav__inner">
-      <a href="index.html" class="nav__brand" aria-label="LITIAS">
-        <span class="nav__badge"><img src="assets/images/logo.png" alt=""></span>
-        <span class="nav__name">LITIAS</span>
+      <a href="index.html" class="brand" aria-label="LITIAS">
+        <img src="assets/images/logo.png" alt="" width="30" height="35">
+        <span class="brand__name">LITIAS</span>
+        <span class="brand__full" data-i18n="common.fullname">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé</span>
       </a>
       <nav class="nav__links" aria-label="Navigation">
         <a href="index.html" class="nav__link" data-nav="home" data-i18n="nav.home">Accueil</a>
-        <a href="about.html" class="nav__link" data-nav="about" data-i18n="nav.about">À propos</a>
-        <a href="teams.html" class="nav__link" data-nav="teams" data-i18n="nav.teams">Équipes</a>
+        <a href="about.html" class="nav__link" data-nav="about" data-i18n="nav.about">Le laboratoire</a>
+        <a href="teams.html" class="nav__link" data-nav="teams" data-i18n="nav.teams">Équipe</a>
         <a href="publications.html" class="nav__link" data-nav="publications" data-i18n="nav.publications">Publications</a>
         <a href="blog.html" class="nav__link" data-nav="blog" data-i18n="nav.blog">Actualités</a>
         <a href="contact.html" class="nav__link" data-nav="contact" data-i18n="nav.contact">Contact</a>
       </nav>
-      <div class="nav__actions">
-        <div class="lang-toggle" role="group" aria-label="Langue / Language">
-          <button class="lang-toggle__btn active" data-lang="fr" aria-pressed="true">FR</button>
-          <button class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
-        <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
-      </div>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span data-i18n="common.menu">Menu</span></button>
     </div>
   </header>
 
-  <div class="drawer" id="drawer" aria-hidden="true">
-    <a href="index.html" class="drawer__link" data-nav="home"><small>01</small><span data-i18n="nav.home">Accueil</span></a>
-    <a href="about.html" class="drawer__link" data-nav="about"><small>02</small><span data-i18n="nav.about">À propos</span></a>
-    <a href="teams.html" class="drawer__link" data-nav="teams"><small>03</small><span data-i18n="nav.teams">Équipes</span></a>
-    <a href="publications.html" class="drawer__link" data-nav="publications"><small>04</small><span data-i18n="nav.publications">Publications</span></a>
-    <a href="blog.html" class="drawer__link" data-nav="blog"><small>05</small><span data-i18n="nav.blog">Actualités</span></a>
-    <a href="contact.html" class="drawer__link" data-nav="contact"><small>06</small><span data-i18n="nav.contact">Contact</span></a>
-  </div>
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Navigation">
+    <a href="index.html" class="menu__link" data-nav="home"><small>01</small><span data-i18n="nav.home">Accueil</span></a>
+    <a href="about.html" class="menu__link" data-nav="about"><small>02</small><span data-i18n="nav.about">Le laboratoire</span></a>
+    <a href="teams.html" class="menu__link" data-nav="teams"><small>03</small><span data-i18n="nav.teams">Équipe</span></a>
+    <a href="publications.html" class="menu__link" data-nav="publications"><small>04</small><span data-i18n="nav.publications">Publications</span></a>
+    <a href="blog.html" class="menu__link" data-nav="blog"><small>05</small><span data-i18n="nav.blog">Actualités</span></a>
+    <a href="contact.html" class="menu__link" data-nav="contact"><small>06</small><span data-i18n="nav.contact">Contact</span></a>
+  </nav>
 
   <main id="main">
-    <section class="hero hero--page">
-      <div class="hero__canvas" data-scene="globe"></div>
+    <section class="hero">
       <div class="container">
-        <div class="hero__content">
-          <nav class="breadcrumb" aria-label="Breadcrumb" data-hero style="--d:.1s"><a href="index.html" data-i18n="nav.home">Accueil</a><span aria-hidden="true">/</span><span data-i18n="nav.contact">Contact</span></nav>
-          <h1 class="hero__title" data-hero style="--d:.2s" data-i18n="contact.hero.title">Contact</h1>
-          <p class="hero__slogan" data-hero style="--d:.4s" data-i18n="contact.hero.subtitle">Une question, un projet, une collaboration ? Parlons-en.</p>
+        <div class="hero__grid">
+          <div data-reveal>
+            <p class="kicker"><b>LITIAS</b><span data-i18n="contact.kicker">Contact</span></p>
+            <h1 class="page-title" data-i18n="contact.title">Contact</h1>
+            <p class="standfirst" data-i18n="contact.standfirst">Pour toute question, collaboration ou candidature.</p>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container contact-grid">
-        <div>
-          <div class="section-head" data-reveal="up" style="margin-bottom:var(--space-5)">
-            <span class="eyebrow" data-i18n="contact.info.title">Coordonnées</span>
+    <section class="sec">
+      <div class="container">
+        <div class="sec__inner">
+          <header class="sec__head" data-reveal>
+            <span class="sec__num">01</span>
+            <h2 class="sec__title" data-i18n="contact.s1">Coordonnées</h2>
+          </header>
+          <div class="sec__body">
+            <div class="contact">
+              <div data-reveal>
+                <address class="address"><span class="mono" data-i18n="contact.email">Email</span><a class="link" href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma</a></address>
+                <address class="address"><span class="mono" data-i18n="contact.address">Adresse</span><span data-i18n="contact.address.v" data-i18n-html>Faculté de Médecine et de Pharmacie<br>Université Hassan II de Casablanca<br>CHU Ibn Rochd, Casablanca, Maroc</span></address>
+              </div>
+              <form class="form" data-mailto="litias@uh2c.ac.ma" data-reveal>
+                <div class="form__row">
+                  <div class="field"><label for="f-name" data-i18n="form.name">Nom</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
+                  <div class="field"><label for="f-email" data-i18n="form.email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+                </div>
+                <div class="field"><label for="f-subject" data-i18n="form.subject">Objet</label><input id="f-subject" name="subject" type="text"></div>
+                <div class="field"><label for="f-message" data-i18n="form.message">Message</label><textarea id="f-message" name="message" required></textarea></div>
+                <div><button type="submit" class="btn"><span data-i18n="form.submit">Préparer l'email</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+                <p class="form__note" data-i18n="form.note">Le bouton ouvre votre messagerie avec le message prérempli ; rien n'est envoyé depuis ce site.</p>
+              </form>
+            </div>
           </div>
-          <div class="contact-list" data-stagger>
-            <div class="contact-item" data-reveal="up">
-              <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
-              <div><p class="contact-item__label" data-i18n="contact.email.label">Email</p><p class="contact-item__value"><a href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma</a></p></div>
-            </div>
-            <div class="contact-item" data-reveal="up">
-              <div class="card__icon card__icon--coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
-              <div><p class="contact-item__label" data-i18n="contact.address.label">Adresse</p><p class="contact-item__value" data-i18n="contact.address.value" data-i18n-html>Faculté de Médecine et de Pharmacie<br>Université Hassan II de Casablanca<br>CHU Ibn Rochd, Casablanca, Maroc</p></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" data-reveal="up">
-          <h2 class="card__title" style="font-size:var(--fs-2xl);margin-bottom:var(--space-5)" data-i18n="contact.form.title">Écrivez-nous</h2>
-          <form class="form" data-mailto="litias@uh2c.ac.ma">
-            <div class="form__row">
-              <div class="field"><input id="f-name" name="name" type="text" placeholder=" " required autocomplete="name"><label for="f-name" data-i18n="contact.form.name">Nom complet</label></div>
-              <div class="field"><input id="f-email" name="email" type="email" placeholder=" " required autocomplete="email"><label for="f-email" data-i18n="contact.form.email">Adresse email</label></div>
-            </div>
-            <div class="field"><input id="f-subject" name="subject" type="text" placeholder=" "><label for="f-subject" data-i18n="contact.form.subject">Sujet</label></div>
-            <div class="field"><textarea id="f-message" name="message" placeholder=" " required></textarea><label for="f-message" data-i18n="contact.form.message">Votre message</label></div>
-            <div><button type="submit" class="btn btn--primary" data-magnetic><span data-i18n="contact.form.submit">Envoyer le message</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></div>
-            <p class="form__note" data-i18n="contact.form.note">Le bouton ouvre votre messagerie avec le message prérempli.</p>
-          </form>
         </div>
       </div>
     </section>
 
-    <section class="section section--line">
+    <section class="sec">
       <div class="container">
-        <div class="section-head" data-reveal="up" style="margin-bottom:var(--space-5)">
-          <span class="eyebrow" data-i18n="contact.map.title">Nous trouver</span>
-        </div>
-        <div class="map" data-reveal="up">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.846!2d-7.6128!3d33.5731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7cd4778aa113b%3A0xb06c1d84f310fd3c!2sCHU%20Ibn%20Rochd!5e0!3m2!1sfr!2sma!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="LITIAS — CHU Ibn Rochd, Casablanca"></iframe>
+        <div class="sec__inner">
+          <header class="sec__head" data-reveal>
+            <span class="sec__num">02</span>
+            <h2 class="sec__title" data-i18n="contact.s2">Plan</h2>
+          </header>
+          <div class="sec__body">
+            <figure class="figure" data-reveal>
+              <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.846!2d-7.6128!3d33.5731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7cd4778aa113b%3A0xb06c1d84f310fd3c!2sCHU%20Ibn%20Rochd!5e0!3m2!1sfr!2sma!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="CHU Ibn Rochd, Casablanca"></iframe></div>
+              <figcaption data-i18n="contact.fig" data-i18n-html><b>Fig. 1</b> — CHU Ibn Rochd, Casablanca.</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -116,43 +123,35 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="footer__big" aria-hidden="true">LITIAS</div>
       <div class="footer__grid">
         <div>
-          <a href="index.html" class="nav__brand" aria-label="LITIAS">
-            <span class="nav__badge"><img src="assets/images/logo.png" alt=""></span>
-            <span class="nav__name">LITIAS</span>
-          </a>
-          <p class="footer__desc" data-i18n="footer.desc">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé — FMPC, Université Hassan II de Casablanca.</p>
+          <p class="footer__name">LITIAS</p>
+          <p class="footer__desc" data-i18n="common.fullname">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé</p>
         </div>
         <div>
-          <h2 class="footer__title" data-i18n="footer.nav">Navigation</h2>
+          <h2 data-i18n="footer.nav">Pages</h2>
           <div class="footer__links">
             <a href="index.html" data-i18n="nav.home">Accueil</a>
-            <a href="about.html" data-i18n="nav.about">À propos</a>
-            <a href="teams.html" data-i18n="nav.teams">Équipes</a>
+            <a href="about.html" data-i18n="nav.about">Le laboratoire</a>
+            <a href="teams.html" data-i18n="nav.teams">Équipe</a>
             <a href="publications.html" data-i18n="nav.publications">Publications</a>
             <a href="blog.html" data-i18n="nav.blog">Actualités</a>
             <a href="contact.html" data-i18n="nav.contact">Contact</a>
           </div>
         </div>
         <div>
-          <h2 class="footer__title" data-i18n="footer.contact">Contact</h2>
-          <div class="footer__contact">
-            <a href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma</a>
-            <span>FMPC · CHU Ibn Rochd, Casablanca</span>
-          </div>
+          <h2 data-i18n="footer.contact">Contact</h2>
+          <p><a class="link" href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma</a></p>
+          <p class="muted">FMPC · CHU Ibn Rochd, Casablanca</p>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span>© <span data-year>2026</span> LITIAS. <span data-i18n="footer.rights">Tous droits réservés.</span></span>
+      <div class="footer__bottom mono">
+        <span>© <span data-year>2026</span> LITIAS</span>
         <span data-i18n="footer.affiliation">FMPC – Université Hassan II de Casablanca · CHU Ibn Rochd</span>
       </div>
     </div>
   </footer>
 
-  <script src="assets/vendor/three.min.js"></script>
-  <script src="assets/js/scene.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
