@@ -1,105 +1,158 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="À propos du LITIAS — Histoire, mission, vision et approche du laboratoire.">
   <title>À propos — LITIAS</title>
+  <meta name="description" content="Histoire, mission et vision du LITIAS, laboratoire de la FMPC – Université Hassan II de Casablanca.">
+  <meta name="theme-color" content="#050b18">
+  <meta property="og:title" content="À propos — LITIAS">
+  <meta property="og:description" content="Histoire, mission et vision du LITIAS, laboratoire de la FMPC – Université Hassan II de Casablanca.">
+  <meta property="og:image" content="assets/images/linekdin_banner.png">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-  <header class="navbar" role="banner">
-    <div class="navbar__inner">
-      <a href="index.html" class="navbar__logo"><img src="assets/images/lab_logo_4by4.png" alt="LITIAS"><span class="navbar__logo-text">LITIAS</span></a>
-      <nav class="nav-menu" id="nav-menu" role="navigation" aria-hidden="true">
-        <a href="index.html" class="nav-menu__link" data-i18n="nav.home">Accueil</a>
-        <a href="about.html" class="nav-menu__link" data-i18n="nav.about">À propos</a>
-        <a href="teams.html" class="nav-menu__link" data-i18n="nav.teams">Équipes</a>
-        <a href="publications.html" class="nav-menu__link" data-i18n="nav.publications">Publications</a>
-        <a href="blog.html" class="nav-menu__link" data-i18n="nav.blog">Blog</a>
-        <a href="contact.html" class="nav-menu__link" data-i18n="nav.contact">Contact</a>
+
+<body data-page="about">
+  <a class="skip-link" href="#main" data-i18n="common.skip">Aller au contenu</a>
+  <div class="loader" aria-hidden="true"><div class="loader__mark"><img src="assets/images/logo.png" alt=""></div></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__brand" aria-label="LITIAS">
+        <span class="nav__badge"><img src="assets/images/logo.png" alt=""></span>
+        <span class="nav__name">LITIAS</span>
+      </a>
+      <nav class="nav__links" aria-label="Navigation">
+        <a href="index.html" class="nav__link" data-nav="home" data-i18n="nav.home">Accueil</a>
+        <a href="about.html" class="nav__link" data-nav="about" data-i18n="nav.about">À propos</a>
+        <a href="teams.html" class="nav__link" data-nav="teams" data-i18n="nav.teams">Équipes</a>
+        <a href="publications.html" class="nav__link" data-nav="publications" data-i18n="nav.publications">Publications</a>
+        <a href="blog.html" class="nav__link" data-nav="blog" data-i18n="nav.blog">Actualités</a>
+        <a href="contact.html" class="nav__link" data-nav="contact" data-i18n="nav.contact">Contact</a>
       </nav>
-      <div class="navbar__actions">
-        <div class="lang-toggle"><button class="lang-toggle__btn active" data-lang="fr">FR</button><button class="lang-toggle__btn" data-lang="en">EN</button></div>
-        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span class="hamburger__line"></span><span class="hamburger__line"></span><span class="hamburger__line"></span></button>
+      <div class="nav__actions">
+        <div class="lang-toggle" role="group" aria-label="Langue / Language">
+          <button class="lang-toggle__btn active" data-lang="fr" aria-pressed="true">FR</button>
+          <button class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main>
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <a href="index.html" class="drawer__link" data-nav="home"><small>01</small><span data-i18n="nav.home">Accueil</span></a>
+    <a href="about.html" class="drawer__link" data-nav="about"><small>02</small><span data-i18n="nav.about">À propos</span></a>
+    <a href="teams.html" class="drawer__link" data-nav="teams"><small>03</small><span data-i18n="nav.teams">Équipes</span></a>
+    <a href="publications.html" class="drawer__link" data-nav="publications"><small>04</small><span data-i18n="nav.publications">Publications</span></a>
+    <a href="blog.html" class="drawer__link" data-nav="blog"><small>05</small><span data-i18n="nav.blog">Actualités</span></a>
+    <a href="contact.html" class="drawer__link" data-nav="contact"><small>06</small><span data-i18n="nav.contact">Contact</span></a>
+  </div>
+
+  <main id="main">
     <section class="hero hero--page">
-      <div class="hero__content">
-        <h1 class="hero__page-title" data-i18n="about.hero.title">À propos</h1>
-        <p class="hero__page-subtitle" data-i18n="about.hero.subtitle">Découvrez le laboratoire LITIAS, son histoire et sa mission.</p>
-      </div>
-    </section>
-
-    <section class="section">
+      <div class="hero__canvas" data-scene="molecule"></div>
       <div class="container">
-        <div class="grid grid--2" style="align-items:center;gap:var(--space-2xl);">
-          <div class="reveal">
-            <h2 style="margin-bottom:var(--space-md);" data-i18n="about.history.title">Notre Histoire</h2>
-            <p style="font-size:var(--font-size-lg);line-height:var(--line-height-relaxed);" data-i18n="about.history.desc">Fondé en 2026 à Casablanca, le LITIAS est un laboratoire de recherche rattaché à la FMPC de l'Université Hassan II de Casablanca, affilié au CHU Ibn Rochd. Le laboratoire développe des solutions avancées basées sur l'IA pour l'analyse des données cliniques.</p>
-          </div>
-          <div class="reveal reveal--delay-2">
-            <div style="display:flex;gap:var(--space-lg);flex-wrap:wrap;">
-              <div class="card" style="flex:1;min-width:140px;text-align:center;">
-                <div style="font-size:var(--font-size-4xl);font-weight:800;color:var(--accent);">2026</div>
-                <p class="text-muted text-sm" style="margin-top:var(--space-xs);" data-i18n="about.founded.label">Fondé en</p>
-              </div>
-              <div class="card" style="flex:1;min-width:140px;text-align:center;">
-                <div style="font-size:var(--font-size-2xl);font-weight:700;">🇲🇦</div>
-                <p class="text-muted text-sm" style="margin-top:var(--space-xs);" data-i18n="about.location.value">Casablanca, Maroc</p>
-              </div>
-            </div>
-          </div>
+        <div class="hero__content">
+          <nav class="breadcrumb" aria-label="Breadcrumb" data-hero style="--d:.1s"><a href="index.html" data-i18n="nav.home">Accueil</a><span aria-hidden="true">/</span><span data-i18n="nav.about">À propos</span></nav>
+          <h1 class="hero__title" data-hero style="--d:.2s" data-i18n="about.hero.title">À propos du LITIAS</h1>
+          <p class="hero__slogan" data-hero style="--d:.4s" data-i18n="about.hero.subtitle">Un laboratoire qui fait dialoguer médecine, données et intelligence artificielle.</p>
         </div>
       </div>
     </section>
 
-    <section class="section section--alt">
+    <section class="section">
+      <div class="container split">
+        <div data-reveal="left">
+          <span class="eyebrow" data-i18n="about.history.eyebrow">Histoire</span>
+          <h2 class="section-head__title" data-i18n="about.history.title">Né à Casablanca, au cœur de l'hôpital universitaire</h2>
+          <p class="section-head__lead" data-i18n="about.history.desc">Fondé en 2026, le LITIAS est un laboratoire de recherche rattaché à la Faculté de Médecine et de Pharmacie de Casablanca (FMPC) de l'Université Hassan II (UH2C) et affilié au CHU Ibn Rochd. Il développe des solutions avancées fondées sur l'intelligence artificielle pour l'analyse et l'exploitation des données cliniques.</p>
+        </div>
+        <div class="grid stat-grid" data-stagger>
+          <div class="card tilt stat" data-reveal="up"><div class="stat__value" data-count="2026" data-count-from="2000">2026</div><div class="stat__label" data-i18n="home.stats.founded">Année de fondation</div></div>
+          <div class="card tilt stat" data-reveal="up"><div class="stat__value"><span data-count="3">3</span></div><div class="stat__label" data-i18n="home.stats.teams">Équipes de recherche</div></div>
+          <div class="card tilt stat" data-reveal="up"><div class="stat__value"><span data-count="3">3</span></div><div class="stat__label" data-i18n="home.stats.phd">Doctorants</div></div>
+          <div class="card tilt stat" data-reveal="up"><div class="stat__value" style="font-size:var(--fs-xl)" data-i18n="about.location.value">Casablanca, Maroc</div><div class="stat__label" data-i18n="about.location.label">Localisation</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--line">
       <div class="container">
-        <div class="grid grid--2" style="gap:var(--space-2xl);">
-          <div class="card reveal">
-            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div>
+        <div class="grid grid--2" data-stagger>
+          <article class="card tilt" data-reveal="up" data-tilt="5">
+            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
             <h3 class="card__title" data-i18n="about.mission.title">Mission</h3>
-            <p class="card__text" data-i18n="about.mission.desc">En combinant expertise médicale et ingénierie des données, le laboratoire vise à améliorer la recherche en santé, optimiser l'utilisation du DPI, et promouvoir des approches innovantes, éthiques et sécurisées.</p>
-          </div>
-          <div class="card reveal reveal--delay-1">
-            <div class="card__icon" style="background:rgba(123,175,76,0.12);color:var(--green);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <p class="card__text" data-i18n="about.mission.desc">En combinant expertise médicale et ingénierie des données, le laboratoire vise à améliorer la recherche en santé, optimiser l'utilisation du Dossier Patient Informatisé (DPI) et promouvoir des approches innovantes, éthiques et sécurisées.</p>
+          </article>
+          <article class="card tilt" data-reveal="up" data-tilt="5">
+            <div class="card__icon card__icon--green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2c0 6 10 8 10 14v6M17 2c0 6-10 8-10 14v6M8 6h8M8 18h8M10 10h4M10 14h4"/></svg></div>
             <h3 class="card__title" data-i18n="about.vision.title">Vision</h3>
-            <p class="card__text" data-i18n="about.vision.desc">Transformer les données cliniques en avancées biomédicales majeures, en positionnant le laboratoire comme acteur clé de l'innovation en santé numérique au Maroc et à l'international.</p>
-          </div>
+            <p class="card__text" data-i18n="home.vision.desc">Transformer les données cliniques en avancées biomédicales majeures, et faire du laboratoire un acteur clé de l'innovation en santé numérique au Maroc et à l'international.</p>
+          </article>
         </div>
       </div>
     </section>
 
+    <section class="section section--line">
+      <div class="container split split--rev">
+        <div data-reveal="right">
+          <span class="eyebrow" data-i18n="home.approach.eyebrow">Approche</span>
+          <h2 class="section-head__title" data-i18n="home.approach.title">Trois expertises, une même orbite</h2>
+          <p class="section-head__lead" data-i18n="home.approach.desc">Le laboratoire réunit chercheurs, cliniciens et ingénieurs IA pour faire progresser la médecine grâce aux technologies numériques.</p>
+          <div class="orbit-legend">
+            <div class="orbit-legend__item"><span class="orbit-legend__dot" style="background:var(--green);box-shadow:0 0 10px var(--green)"></span><div><h3 data-i18n="home.approach.1.title">Chercheurs</h3><p data-i18n="home.approach.1.desc">Excellence académique et rigueur scientifique.</p></div></div>
+            <div class="orbit-legend__item"><span class="orbit-legend__dot" style="background:var(--coral);box-shadow:0 0 10px var(--coral)"></span><div><h3 data-i18n="home.approach.2.title">Cliniciens</h3><p data-i18n="home.approach.2.desc">Expertise médicale et compréhension des besoins cliniques.</p></div></div>
+            <div class="orbit-legend__item"><span class="orbit-legend__dot" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></span><div><h3 data-i18n="home.approach.3.title">Ingénieurs IA</h3><p data-i18n="home.approach.3.desc">Maîtrise technologique et innovation par les données.</p></div></div>
+          </div>
+        </div>
+        <div class="orbit" data-reveal="scale" aria-hidden="true">
+          <div class="orbit__core"><img src="assets/images/logo.png" alt=""></div>
+          <div class="orbit__ring orbit__ring--a"><span class="orbit__node"></span></div>
+          <div class="orbit__ring orbit__ring--b"><span class="orbit__node"></span></div>
+          <div class="orbit__ring orbit__ring--c"><span class="orbit__node"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--line">
+      <div class="container split">
+        <div class="section-head" data-reveal="left" style="margin-bottom:0">
+          <span class="eyebrow" data-i18n="about.timeline.eyebrow">Repères</span>
+          <h2 class="section-head__title" data-i18n="about.timeline.title">Les étapes clés</h2>
+        </div>
+        <div class="timeline" data-stagger=".15">
+          <div class="timeline__item" data-reveal="up"><span class="timeline__date" data-i18n="about.t1.date">2026</span><h3 class="timeline__title" data-i18n="about.t1.title">Création du laboratoire</h3><p class="timeline__text" data-i18n="about.t1.text">Le LITIAS voit le jour à Casablanca, au sein de la FMPC – UH2C, affilié au CHU Ibn Rochd.</p></div>
+          <div class="timeline__item" data-reveal="up"><span class="timeline__date" data-i18n="about.t2.date">Avril 2026</span><h3 class="timeline__title" data-i18n="about.t2.title">Journée doctorale</h3><p class="timeline__text" data-i18n="about.t2.text">Le LITIAS s'associe à la 2e édition de la Journée doctorale, organisée par l'EMSI Tanger en collaboration avec l'ENSA.</p></div>
+          <div class="timeline__item" data-reveal="up"><span class="timeline__date" data-i18n="about.t3.date">Aujourd'hui</span><h3 class="timeline__title" data-i18n="about.t3.title">Nouvelle direction</h3><p class="timeline__text" data-i18n="about.t3.text">Dr. Samy Housbane dirige le laboratoire, entouré de trois doctorants.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--line">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal="up">
+          <span class="eyebrow" data-i18n="home.partners.eyebrow">Écosystème</span>
+          <h2 class="section-head__title" data-i18n="home.partners.title">Institutions partenaires</h2>
+        </div>
+      </div>
+      <div class="marquee" data-reveal="up"><div class="marquee__track"><span class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg>FMPC – Université Hassan II de Casablanca</span><span class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>CHU Ibn Rochd de Casablanca</span><span class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg>Université Hassan II de Casablanca (UH2C)</span><span class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 10h3l1.5-3 3 6 1.5-3h3"/></svg>EMSI – École Marocaine des Sciences de l'Ingénieur</span><span class="marquee__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg>LSIA – Laboratoire de Systèmes Intelligents et Applications</span><span class="marquee__item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg>FMPC – Université Hassan II de Casablanca</span><span class="marquee__item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>CHU Ibn Rochd de Casablanca</span><span class="marquee__item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg>Université Hassan II de Casablanca (UH2C)</span><span class="marquee__item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 10h3l1.5-3 3 6 1.5-3h3"/></svg>EMSI – École Marocaine des Sciences de l'Ingénieur</span><span class="marquee__item" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg>LSIA – Laboratoire de Systèmes Intelligents et Applications</span></div></div>
+    </section>
+
     <section class="section">
       <div class="container">
-        <div class="section__header reveal">
-          <h2 class="section__title" data-i18n="about.approach.title">Approche Interdisciplinaire</h2>
-          <p class="section__subtitle" data-i18n="about.approach.desc">Notre approche réunit chercheurs, cliniciens et ingénieurs IA dans une dynamique collaborative unique.</p>
-        </div>
-        <div class="grid grid--3">
-          <div class="card card--feature reveal reveal--delay-1">
-            <div class="card__icon" style="background:rgba(123,175,76,0.12);color:var(--green);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-            <h4 class="card__title" data-i18n="home.approach.item1.title">Chercheurs</h4>
-            <p class="card__text" data-i18n="home.approach.item1.desc">Excellence académique et rigueur scientifique</p>
-          </div>
-          <div class="card card--feature reveal reveal--delay-2">
-            <div class="card__icon" style="background:rgba(224,122,95,0.12);color:var(--coral);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
-            <h4 class="card__title" data-i18n="home.approach.item2.title">Cliniciens</h4>
-            <p class="card__text" data-i18n="home.approach.item2.desc">Expertise médicale et compréhension des besoins cliniques</p>
-          </div>
-          <div class="card card--feature reveal reveal--delay-3">
-            <div class="card__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h10"/></svg></div>
-            <h4 class="card__title" data-i18n="home.approach.item3.title">Ingénieurs IA</h4>
-            <p class="card__text" data-i18n="home.approach.item3.desc">Maîtrise technologique et innovation en données</p>
-          </div>
+        <div class="cta" data-reveal="scale">
+          <div class="cta__grid" aria-hidden="true"></div>
+          <h2 class="cta__title" data-i18n="home.cta.title">Construisons ensemble la santé de demain</h2>
+          <p class="cta__text" data-i18n="home.cta.desc">Chercheurs, cliniciens, étudiants ou partenaires : découvrez comment collaborer avec le LITIAS.</p>
+          <a href="contact.html" class="btn btn--primary" data-magnetic><span data-i18n="common.contact">Nous contacter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </section>
@@ -107,35 +160,45 @@
 
   <footer class="footer">
     <div class="container">
+      <div class="footer__big" aria-hidden="true">LITIAS</div>
       <div class="footer__grid">
         <div>
-          <h4 class="footer__section-title">LITIAS</h4>
-          <p class="footer__description" data-i18n="footer.about.desc">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé — FMPC, Université Hassan II de Casablanca.</p>
+          <a href="index.html" class="nav__brand" aria-label="LITIAS">
+            <span class="nav__badge"><img src="assets/images/logo.png" alt=""></span>
+            <span class="nav__name">LITIAS</span>
+          </a>
+          <p class="footer__desc" data-i18n="footer.desc">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé — FMPC, Université Hassan II de Casablanca.</p>
         </div>
         <div>
-          <h4 class="footer__section-title" data-i18n="footer.links.title">Liens rapides</h4>
+          <h2 class="footer__title" data-i18n="footer.nav">Navigation</h2>
           <div class="footer__links">
-            <a href="index.html" class="footer__link" data-i18n="nav.home">Accueil</a>
-            <a href="about.html" class="footer__link" data-i18n="nav.about">À propos</a>
-            <a href="teams.html" class="footer__link" data-i18n="nav.teams">Équipes</a>
-            <a href="publications.html" class="footer__link" data-i18n="nav.publications">Publications</a>
-            <a href="contact.html" class="footer__link" data-i18n="nav.contact">Contact</a>
+            <a href="index.html" data-i18n="nav.home">Accueil</a>
+            <a href="about.html" data-i18n="nav.about">À propos</a>
+            <a href="teams.html" data-i18n="nav.teams">Équipes</a>
+            <a href="publications.html" data-i18n="nav.publications">Publications</a>
+            <a href="blog.html" data-i18n="nav.blog">Actualités</a>
+            <a href="contact.html" data-i18n="nav.contact">Contact</a>
           </div>
         </div>
         <div>
-          <h4 class="footer__section-title" data-i18n="footer.contact.title">Contact</h4>
-          <div class="footer__contact-item"><span>✉</span><span>litias@uh2c.ac.ma</span></div>
-          <div class="footer__contact-item"><span>☎</span><span>+212 5XX-XXXXXX</span></div>
-          <div class="footer__contact-item"><span>📍</span><span>FMPC, CHU Ibn Rochd, Casablanca</span></div>
+          <h2 class="footer__title" data-i18n="footer.contact">Contact</h2>
+          <div class="footer__contact">
+            <a href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma</a>
+            <span>FMPC · CHU Ibn Rochd, Casablanca</span>
+          </div>
         </div>
       </div>
       <div class="footer__bottom">
-        <span data-i18n="footer.rights">© 2026 LITIAS. Tous droits réservés.</span>
-        <span data-i18n="footer.affiliation">FMPC – Université Hassan II de Casablanca | CHU Ibn Rochd</span>
+        <span>© <span data-year>2026</span> LITIAS. <span data-i18n="footer.rights">Tous droits réservés.</span></span>
+        <span data-i18n="footer.affiliation">FMPC – Université Hassan II de Casablanca · CHU Ibn Rochd</span>
       </div>
     </div>
   </footer>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/js/scene.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
+
 </html>

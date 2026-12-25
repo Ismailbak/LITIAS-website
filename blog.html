@@ -1,84 +1,136 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Blog LITIAS — Actualités, événements et perspectives sur l'IA en santé.">
-  <title>Blog — LITIAS</title>
+  <title>Actualités — LITIAS</title>
+  <meta name="description" content="Actualités du LITIAS : Journée doctorale 2026, événements et collaborations.">
+  <meta name="theme-color" content="#050b18">
+  <meta property="og:title" content="Actualités — LITIAS">
+  <meta property="og:description" content="Actualités du LITIAS : Journée doctorale 2026, événements et collaborations.">
+  <meta property="og:image" content="assets/images/linekdin_banner.png">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-  <header class="navbar" role="banner">
-    <div class="navbar__inner">
-      <a href="index.html" class="navbar__logo"><img src="assets/images/lab_logo_4by4.png" alt="LITIAS"><span class="navbar__logo-text">LITIAS</span></a>
-      <nav class="nav-menu" id="nav-menu" role="navigation" aria-hidden="true">
-        <a href="index.html" class="nav-menu__link" data-i18n="nav.home">Accueil</a>
-        <a href="about.html" class="nav-menu__link" data-i18n="nav.about">À propos</a>
-        <a href="teams.html" class="nav-menu__link" data-i18n="nav.teams">Équipes</a>
-        <a href="publications.html" class="nav-menu__link" data-i18n="nav.publications">Publications</a>
-        <a href="blog.html" class="nav-menu__link" data-i18n="nav.blog">Blog</a>
-        <a href="contact.html" class="nav-menu__link" data-i18n="nav.contact">Contact</a>
+
+<body data-page="blog">
+  <a class="skip-link" href="#main" data-i18n="common.skip">Aller au contenu</a>
+  <div class="loader" aria-hidden="true"><div class="loader__mark"><img src="assets/images/logo.png" alt=""></div></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__brand" aria-label="LITIAS">
+        <span class="nav__badge"><img src="assets/images/logo.png" alt=""></span>
+        <span class="nav__name">LITIAS</span>
+      </a>
+      <nav class="nav__links" aria-label="Navigation">
+        <a href="index.html" class="nav__link" data-nav="home" data-i18n="nav.home">Accueil</a>
+        <a href="about.html" class="nav__link" data-nav="about" data-i18n="nav.about">À propos</a>
+        <a href="teams.html" class="nav__link" data-nav="teams" data-i18n="nav.teams">Équipes</a>
+        <a href="publications.html" class="nav__link" data-nav="publications" data-i18n="nav.publications">Publications</a>
+        <a href="blog.html" class="nav__link" data-nav="blog" data-i18n="nav.blog">Actualités</a>
+        <a href="contact.html" class="nav__link" data-nav="contact" data-i18n="nav.contact">Contact</a>
       </nav>
-      <div class="navbar__actions">
-        <div class="lang-toggle"><button class="lang-toggle__btn active" data-lang="fr">FR</button><button class="lang-toggle__btn" data-lang="en">EN</button></div>
-        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span class="hamburger__line"></span><span class="hamburger__line"></span><span class="hamburger__line"></span></button>
+      <div class="nav__actions">
+        <div class="lang-toggle" role="group" aria-label="Langue / Language">
+          <button class="lang-toggle__btn active" data-lang="fr" aria-pressed="true">FR</button>
+          <button class="lang-toggle__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main>
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <a href="index.html" class="drawer__link" data-nav="home"><small>01</small><span data-i18n="nav.home">Accueil</span></a>
+    <a href="about.html" class="drawer__link" data-nav="about"><small>02</small><span data-i18n="nav.about">À propos</span></a>
+    <a href="teams.html" class="drawer__link" data-nav="teams"><small>03</small><span data-i18n="nav.teams">Équipes</span></a>
+    <a href="publications.html" class="drawer__link" data-nav="publications"><small>04</small><span data-i18n="nav.publications">Publications</span></a>
+    <a href="blog.html" class="drawer__link" data-nav="blog"><small>05</small><span data-i18n="nav.blog">Actualités</span></a>
+    <a href="contact.html" class="drawer__link" data-nav="contact"><small>06</small><span data-i18n="nav.contact">Contact</span></a>
+  </div>
+
+  <main id="main">
     <section class="hero hero--page">
-      <div class="hero__content">
-        <h1 class="hero__page-title" data-i18n="blog.hero.title">Blog</h1>
-        <p class="hero__page-subtitle" data-i18n="blog.hero.subtitle">Actualités, événements et perspectives du LITIAS.</p>
+      <div class="hero__canvas" data-scene="network"></div>
+      <div class="container">
+        <div class="hero__content">
+          <nav class="breadcrumb" aria-label="Breadcrumb" data-hero style="--d:.1s"><a href="index.html" data-i18n="nav.home">Accueil</a><span aria-hidden="true">/</span><span data-i18n="nav.blog">Actualités</span></nav>
+          <h1 class="hero__title" data-hero style="--d:.2s" data-i18n="blog.hero.title">Actualités</h1>
+          <p class="hero__slogan" data-hero style="--d:.4s" data-i18n="blog.hero.subtitle">Événements, collaborations et temps forts du LITIAS.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="journee-doctorale">
       <div class="container">
-        <div class="grid grid--3">
-          <!-- Blog post 1 -->
-          <article class="blog-card reveal">
-            <div class="blog-card__image" style="background:linear-gradient(135deg,var(--teal-pale),#d4edfc);display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🧠</div>
-            <div class="blog-card__content">
-              <p class="blog-card__date">15 Mars 2025</p>
-              <h3 class="blog-card__title" data-i18n="blog.placeholder.title1">L'IA au service du diagnostic clinique : perspectives et défis</h3>
-              <p class="blog-card__excerpt" data-i18n="blog.placeholder.excerpt1">Découvrez comment l'intelligence artificielle transforme le processus diagnostique dans les hôpitaux marocains et les défis à relever.</p>
-              <a href="#" class="blog-card__link" data-i18n="blog.read_more">Lire la suite →</a>
-            </div>
-          </article>
+        <div class="section-head" data-reveal="up" style="margin-bottom:var(--space-6)">
+          <span class="eyebrow" data-i18n="blog.featured">À la une</span>
+        </div>
+        <article class="feature" data-reveal="up">
+          <div class="feature__media">
+            <img src="assets/images/events/doctoral-day/01-agreement-signing.jpg" alt="Signature de conventions lors de la Journée doctorale">
+            <span class="feature__badge badge-collab" data-i18n="event.dd.badge">En collaboration</span>
+          </div>
+          <div class="feature__body">
+            <p class="feature__date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="event.dd.date">17–18 avril 2026 · EMSI Tanger</span></p>
+            <h2 class="feature__title" data-i18n="event.dd.title">Journée doctorale — 2e édition</h2>
+            <p class="feature__text" data-i18n="event.dd.summary">Organisée par l'EMSI Tanger en collaboration avec l'ENSA : exposés des doctorants, session posters et signature de conventions.</p>
+          </div>
+        </article>
 
-          <!-- Blog post 2 -->
-          <article class="blog-card reveal reveal--delay-1">
-            <div class="blog-card__image" style="background:linear-gradient(135deg,rgba(123,175,76,0.15),rgba(123,175,76,0.05));display:flex;align-items:center;justify-content:center;font-size:2.5rem;">📊</div>
-            <div class="blog-card__content">
-              <p class="blog-card__date">28 Février 2025</p>
-              <h3 class="blog-card__title" data-i18n="blog.placeholder.title2">Atelier LITIAS : Formation en analyse de données de santé</h3>
-              <p class="blog-card__excerpt" data-i18n="blog.placeholder.excerpt2">Retour sur notre atelier de formation en analyse de données cliniques, organisé en partenariat avec le CHU Ibn Rochd.</p>
-              <a href="#" class="blog-card__link" data-i18n="blog.read_more">Lire la suite →</a>
-            </div>
-          </article>
-
-          <!-- Blog post 3 -->
-          <article class="blog-card reveal reveal--delay-2">
-            <div class="blog-card__image" style="background:linear-gradient(135deg,rgba(224,122,95,0.15),rgba(224,122,95,0.05));display:flex;align-items:center;justify-content:center;font-size:2.5rem;">📋</div>
-            <div class="blog-card__content">
-              <p class="blog-card__date">10 Janvier 2025</p>
-              <h3 class="blog-card__title" data-i18n="blog.placeholder.title3">Le DPI de demain : interopérabilité et intelligence artificielle</h3>
-              <p class="blog-card__excerpt" data-i18n="blog.placeholder.excerpt3">Comment les dossiers patients informatisés peuvent tirer parti de l'IA pour améliorer la continuité des soins.</p>
-              <a href="#" class="blog-card__link" data-i18n="blog.read_more">Lire la suite →</a>
-            </div>
-          </article>
+        <div class="article mt-8">
+          <p data-reveal="up" data-i18n="event.dd.p1">Les 17 et 18 avril 2026 s'est tenue la deuxième édition de la Journée doctorale, organisée par l'EMSI Tanger en collaboration avec l'ENSA. Le LITIAS s'est associé à cette rencontre consacrée à la recherche doctorale.</p>
+          <p data-reveal="up" data-i18n="event.dd.p2">Au programme : exposés des doctorants, session posters et signature de conventions de partenariat — autant d'occasions d'échanger entre doctorants, enseignants-chercheurs et partenaires institutionnels.</p>
         </div>
 
-        <div class="empty-state reveal" style="margin-top:var(--space-2xl);">
-          <div class="empty-state__icon">✍️</div>
-          <h3 class="empty-state__title" data-i18n="blog.coming_soon.title">Restez à l'écoute</h3>
-          <p class="empty-state__text" data-i18n="blog.coming_soon.text">Notre blog sera bientôt actif avec des articles, des actualités et des perspectives sur l'IA en santé.</p>
+        <div class="highlights" data-stagger>
+          <div class="highlight tilt" data-reveal="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg><h3 data-i18n="event.dd.h1.title">Exposés des doctorants</h3><p data-i18n="event.dd.h1.text">Présentation des travaux de recherche en cours.</p></div>
+          <div class="highlight tilt" data-reveal="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg><h3 data-i18n="event.dd.h2.title">Session posters</h3><p data-i18n="event.dd.h2.text">Échanges directs autour des posters scientifiques.</p></div>
+          <div class="highlight tilt" data-reveal="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><h3 data-i18n="event.dd.h3.title">Conventions</h3><p data-i18n="event.dd.h3.text">Signature de conventions cadres de partenariat.</p></div>
+        </div>
+
+        <div class="section-head mt-8" data-reveal="up" style="margin-bottom:var(--space-5)">
+          <h2 class="section-head__title" style="font-size:var(--fs-2xl)" data-i18n="blog.gallery.title">Galerie photos</h2>
+          <p class="muted" data-i18n="blog.gallery.hint">Cliquez sur une photo pour l'agrandir.</p>
+        </div>
+        <div class="gallery" data-stagger=".06">
+          <a class="gallery__item" href="assets/images/events/doctoral-day/01-agreement-signing.jpg" data-lightbox data-reveal="up">
+            <img src="assets/images/events/doctoral-day/thumbs/01-agreement-signing.webp" alt="Trois participants présentent les conventions signées lors de la Journée doctorale" loading="lazy">
+            <figcaption data-i18n="event.dd.cap1">Signature de conventions</figcaption>
+          </a>
+          <a class="gallery__item" href="assets/images/events/doctoral-day/02-talk.jpg" data-lightbox data-reveal="up">
+            <img src="assets/images/events/doctoral-day/thumbs/02-talk.webp" alt="Un intervenant présente un exposé sur l'IoT industriel" loading="lazy">
+            <figcaption data-i18n="event.dd.cap2">Exposé scientifique</figcaption>
+          </a>
+          <a class="gallery__item" href="assets/images/events/doctoral-day/03-poster-session.jpg" data-lightbox data-reveal="up">
+            <img src="assets/images/events/doctoral-day/thumbs/03-poster-session.webp" alt="Des participantes consultent les posters scientifiques" loading="lazy">
+            <figcaption data-i18n="event.dd.cap3">Session posters</figcaption>
+          </a>
+          <a class="gallery__item" href="assets/images/events/doctoral-day/04-poster-discussion.jpg" data-lightbox data-reveal="up">
+            <img src="assets/images/events/doctoral-day/thumbs/04-poster-discussion.webp" alt="Discussion autour d'un poster scientifique" loading="lazy">
+            <figcaption data-i18n="event.dd.cap4">Échanges autour des posters</figcaption>
+          </a>
+          <a class="gallery__item" href="assets/images/events/doctoral-day/05-signature-detail.jpg" data-lightbox data-reveal="up">
+            <img src="assets/images/events/doctoral-day/thumbs/05-signature-detail.webp" alt="Gros plan sur la signature d'une convention cadre de partenariat" loading="lazy">
+            <figcaption data-i18n="event.dd.cap5">Convention cadre de partenariat</figcaption>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--line">
+      <div class="container">
+        <div class="empty" data-reveal="up">
+          <div class="empty__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h2 class="empty__title" data-i18n="blog.more.title">D'autres actualités arrivent</h2>
+          <p class="empty__text" data-i18n="blog.more.text">Soutenances, ateliers, publications et événements seront publiés ici.</p>
         </div>
       </div>
     </section>
@@ -86,15 +138,45 @@
 
   <footer class="footer">
     <div class="container">
+      <div class="footer__big" aria-hidden="true">LITIAS</div>
       <div class="footer__grid">
-        <div><h4 class="footer__section-title">LITIAS</h4><p class="footer__description" data-i18n="footer.about.desc">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé — FMPC, Université Hassan II de Casablanca.</p></div>
-        <div><h4 class="footer__section-title" data-i18n="footer.links.title">Liens rapides</h4><div class="footer__links"><a href="index.html" class="footer__link" data-i18n="nav.home">Accueil</a><a href="about.html" class="footer__link" data-i18n="nav.about">À propos</a><a href="teams.html" class="footer__link" data-i18n="nav.teams">Équipes</a><a href="publications.html" class="footer__link" data-i18n="nav.publications">Publications</a><a href="contact.html" class="footer__link" data-i18n="nav.contact">Contact</a></div></div>
-        <div><h4 class="footer__section-title" data-i18n="footer.contact.title">Contact</h4><div class="footer__contact-item"><span>✉</span><span>litias@uh2c.ac.ma</span></div><div class="footer__contact-item"><span>☎</span><span>+212 5XX-XXXXXX</span></div><div class="footer__contact-item"><span>📍</span><span>FMPC, CHU Ibn Rochd, Casablanca</span></div></div>
+        <div>
+          <a href="index.html" class="nav__brand" aria-label="LITIAS">
+            <span class="nav__badge"><img src="assets/images/logo.png" alt=""></span>
+            <span class="nav__name">LITIAS</span>
+          </a>
+          <p class="footer__desc" data-i18n="footer.desc">Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé — FMPC, Université Hassan II de Casablanca.</p>
+        </div>
+        <div>
+          <h2 class="footer__title" data-i18n="footer.nav">Navigation</h2>
+          <div class="footer__links">
+            <a href="index.html" data-i18n="nav.home">Accueil</a>
+            <a href="about.html" data-i18n="nav.about">À propos</a>
+            <a href="teams.html" data-i18n="nav.teams">Équipes</a>
+            <a href="publications.html" data-i18n="nav.publications">Publications</a>
+            <a href="blog.html" data-i18n="nav.blog">Actualités</a>
+            <a href="contact.html" data-i18n="nav.contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="footer__title" data-i18n="footer.contact">Contact</h2>
+          <div class="footer__contact">
+            <a href="mailto:litias@uh2c.ac.ma">litias@uh2c.ac.ma</a>
+            <span>FMPC · CHU Ibn Rochd, Casablanca</span>
+          </div>
+        </div>
       </div>
-      <div class="footer__bottom"><span data-i18n="footer.rights">© 2026 LITIAS. Tous droits réservés.</span><span data-i18n="footer.affiliation">FMPC – Université Hassan II de Casablanca | CHU Ibn Rochd</span></div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> LITIAS. <span data-i18n="footer.rights">Tous droits réservés.</span></span>
+        <span data-i18n="footer.affiliation">FMPC – Université Hassan II de Casablanca · CHU Ibn Rochd</span>
+      </div>
     </div>
   </footer>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/js/scene.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
+
 </html>
