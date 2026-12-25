@@ -1,8 +1,13 @@
 /* ==========================================================================
-   LITIAS — 3D figures, drawn like textbook ink illustrations.
-   Markup: <div class="figure__frame figure__frame--3d" data-scene="helix|molecule|network">
-   Optional labels: <div class="fig-labels"><span class="fig-label" data-anchor="backbone">…</span></div>
-   Flat colours, outlines, depth by fading into the paper. Drag to rotate.
+   LITIAS — Living 3D figures, drawn in ink on paper.
+   Markup:
+     <div class="stage" data-scene="helix" data-hero-scene>   full-bleed hero
+     <div class="figure__frame figure__frame--3d" data-scene="helix|molecule|network">
+   Optional labels: <div class="fig-labels"><span class="fig-label" data-anchor="backbone|pair|axis">…</span></div>
+
+   Motion: draw-in on first view, gentle auto-rotation, mouse parallax,
+   scroll speeds the rotation up (and lifts the hero), signals travel
+   along strands / bonds / connections. Flat ink + logo colours, no glow.
    ========================================================================== */
 (function () {
   'use strict';
@@ -14,10 +19,20 @@
   var CORAL = new THREE.Color('#c8573a');
   var TEAL = new THREE.Color('#2a7b9b');
   var SLATE = new THREE.Color('#8a8f96');
+  var SIGNALS = [CORAL, TEAL, GREEN];
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = window.matchMedia('(max-width: 720px)').matches;
+  var UP = new THREE.Vector3(0, 1, 0);
 
+  // shared pointer (normalised -1..1)
+  var pointer = { x: 0, y: 0 };
+  window.addEventListener('pointermove', function (e) {
+    pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+  }, { passive: true });
 
+  // ---------- helpers ----------
   function mulberry32(a) {
     return function () {
       a |= 0; a = (a + 0x6d2b79f5) | 0;
@@ -26,11 +41,9 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-
+  var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
   function flat(color) { return new THREE.MeshBasicMaterial({ color: color }); }
 
-  // Cylinder between two points (for bonds / base pairs)
-  var UP = new THREE.Vector3(0, 1, 0);
   function rod(a, b, radius, material) {
     var len = a.distanceTo(b);
     var m = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 8, 1), material);
@@ -39,7 +52,7 @@
     return m;
   }
 
-  // Sphere with an ink outline (inverted hull)
+  // sphere with an ink outline (inverted hull)
   function inkBall(radius, fill) {
     var g = new THREE.Group();
     var geo = new THREE.SphereGeometry(radius, 24, 18);
@@ -50,72 +63,261 @@
     return g;
   }
 
+  function dotTexture(soft) {
+    var c = document.createElement('canvas');
+    c.width = c.height = 64;
+    var g = c.getContext('2d');
+    var grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    if (soft) {
+      grd.addColorStop(0, 'rgba(255,255,255,1)');
+      grd.addColorStop(1, 'rgba(255,255,255,0)');
+    } else {
+      grd.addColorStop(0, 'rgba(255,255,255,1)');
+      grd.addColorStop(0.72, 'rgba(255,255,255,1)');
+      grd.addColorStop(0.86, 'rgba(255,255,255,0)');
+    }
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 64, 64);
+    var t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+  var DOT = dotTexture(false), SOFT = dotTexture(true);
+
+  function pointsMat(size, opacity, soft) {
+    return new THREE.PointsMaterial({ size: size, map: soft ? SOFT : DOT, vertexColors: true, transparent: true, opacity: opacity, depthWrite: false, sizeAttenuation: true });
+  }
+
+  function pointCloud(list, colors, material) {
+    var geo = new THREE.BufferGeometry();
+    var pos = new Float32Array(list.length * 3), col = new Float32Array(list.length * 3);
+    list.forEach(function (p, i) {
+      pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z;
+      var c = colors[i] || colors;
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+    });
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    return new THREE.Points(geo, material);
+  }
+
+  // Signals: coloured dots that travel along polylines (strands, bonds, layers)
+  function buildSignals(parent, paths, count, rand, o) {
+    o = o || {};
+    var pick = function () {
+      if (o.bias && rand() < o.bias) return paths[Math.floor(rand() * o.biasCount)];
+      return paths[Math.floor(rand() * paths.length)];
+    };
+    var st = [], list = [], cols = [];
+    for (var i = 0; i < count; i++) {
+      var p = pick();
+      st.push({ p: p, u: rand() * (p.length - 1), s: (o.speed || 3) * (0.6 + rand() * 0.8) });
+      list.push(new THREE.Vector3());
+      cols.push(SIGNALS[i % SIGNALS.length]);
+    }
+    var core = pointCloud(list, cols, pointsMat(o.core || 0.2, 1, false));
+    var halo = new THREE.Points(core.geometry, pointsMat(o.halo || 0.7, 0.22, true));
+    halo.renderOrder = 2; core.renderOrder = 3;
+    parent.add(halo); parent.add(core);
+    var pos = core.geometry.attributes.position;
+    return {
+      setVisible: function (v) { core.visible = halo.visible = v; },
+      update: function (dt) {
+        for (var i = 0; i < count; i++) {
+          var s = st[i];
+          s.u += dt * s.s;
+          if (s.u >= s.p.length - 1) { s.p = pick(); s.u = 0; }
+          var k = Math.floor(s.u), f = s.u - k, a = s.p[k], b = s.p[k + 1];
+          pos.array[i * 3] = a.x + (b.x - a.x) * f;
+          pos.array[i * 3 + 1] = a.y + (b.y - a.y) * f;
+          pos.array[i * 3 + 2] = a.z + (b.z - a.z) * f;
+        }
+        pos.needsUpdate = true;
+      }
+    };
+  }
+
+  // Drifting network of nodes, with hairlines between close neighbours
+  function buildPlexus(parent, rand, n, rx, ry, rz, maxD, bg) {
+    var nodes = [], vel = [];
+    for (var i = 0; i < n; i++) {
+      var v;
+      do { v = new THREE.Vector3(rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1); } while (v.lengthSq() > 1);
+      nodes.push(new THREE.Vector3(v.x * rx, v.y * ry, v.z * rz));
+      vel.push(new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(0.35));
+    }
+    var dots = pointCloud(nodes, nodes.map(function () { return INK; }), pointsMat(0.13, 0.6, false));
+    parent.add(dots);
+    var maxSeg = n * 6, lpos = new Float32Array(maxSeg * 6), lcol = new Float32Array(maxSeg * 6);
+    var lg = new THREE.BufferGeometry();
+    lg.setAttribute('position', new THREE.BufferAttribute(lpos, 3).setUsage(THREE.DynamicDrawUsage));
+    lg.setAttribute('color', new THREE.BufferAttribute(lcol, 3).setUsage(THREE.DynamicDrawUsage));
+    parent.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true })));
+    var dp = dots.geometry.attributes.position, c = new THREE.Color(), maxD2 = maxD * maxD;
+    return function (dt) {
+      for (var i = 0; i < n; i++) {
+        var p = nodes[i], q = vel[i];
+        p.addScaledVector(q, dt);
+        if (Math.abs(p.x) > rx) q.x *= -1;
+        if (Math.abs(p.y) > ry) q.y *= -1;
+        if (Math.abs(p.z) > rz) q.z *= -1;
+        dp.array[i * 3] = p.x; dp.array[i * 3 + 1] = p.y; dp.array[i * 3 + 2] = p.z;
+      }
+      dp.needsUpdate = true;
+      var s = 0;
+      for (var a = 0; a < n && s < maxSeg; a++) {
+        for (var b = a + 1; b < n && s < maxSeg; b++) {
+          var d2 = nodes[a].distanceToSquared(nodes[b]);
+          if (d2 < maxD2) {
+            var k = 1 - Math.sqrt(d2) / maxD, o = s * 6;
+            c.copy(bg).lerp(INK, k * 0.5);
+            lpos[o] = nodes[a].x; lpos[o + 1] = nodes[a].y; lpos[o + 2] = nodes[a].z;
+            lpos[o + 3] = nodes[b].x; lpos[o + 4] = nodes[b].y; lpos[o + 5] = nodes[b].z;
+            lcol[o] = lcol[o + 3] = c.r; lcol[o + 1] = lcol[o + 4] = c.g; lcol[o + 2] = lcol[o + 5] = c.b;
+            s++;
+          }
+        }
+      }
+      lg.setDrawRange(0, s * 2);
+      lg.attributes.position.needsUpdate = true;
+      lg.attributes.color.needsUpdate = true;
+    };
+  }
+
+  function buildDust(parent, rand, n, bg) {
+    var list = [], cols = [];
+    for (var i = 0; i < n; i++) {
+      list.push(new THREE.Vector3((rand() - 0.5) * 44, (rand() - 0.5) * 26, (rand() - 0.5) * 16 - 4));
+      cols.push(bg.clone().lerp(INK, 0.25 + rand() * 0.3));
+    }
+    var dust = pointCloud(list, cols, pointsMat(0.06, 1, false));
+    parent.add(dust);
+    return function (t) { dust.rotation.y = t * 0.01; };
+  }
+
+  function bgOf(el) {
+    while (el && el !== document.documentElement) {
+      var c = getComputedStyle(el).backgroundColor;
+      if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) return new THREE.Color(c);
+      el = el.parentElement;
+    }
+    return new THREE.Color('#f3f0e8');
+  }
+
+  // ---------- one figure ----------
   function init(host) {
+    var hero = host.hasAttribute('data-hero-scene');
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     host.insertBefore(renderer.domElement, host.firstChild);
     renderer.domElement.setAttribute('aria-hidden', 'true');
 
+    var bg = bgOf(host);
     var scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(PAPER, 13, 24);
-    var camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    scene.fog = new THREE.Fog(bg, 13, 24);
+    var camera = new THREE.PerspectiveCamera(32, 1, 0.1, 120);
     camera.position.set(0, 0, 18);
 
     var pivot = new THREE.Group();
     scene.add(pivot);
 
     var type = host.getAttribute('data-scene');
-    var fig = ({ helix: helix, molecule: molecule, network: network }[type] || helix)(pivot, mulberry32(type === 'molecule' ? 7 : 2026));
+    var rand = mulberry32(type === 'molecule' ? 7 : 2026);
+    var fig = ({ helix: helix, molecule: molecule, network: network }[type] || helix)(pivot, rand, { hero: hero });
 
-    // ---- labels that follow 3D anchors ----
+    var extras = [];
+    if (hero) {
+      var world = new THREE.Group();
+      scene.add(world);
+      extras.push(buildPlexus(world, rand, small ? 45 : 85, 13, 7.5, 5, 3.1, bg));
+      var dust = buildDust(world, rand, small ? 220 : 480, bg);
+      extras.push(function (dt, t) { dust(t); world.rotation.y = Math.sin(t * 0.05) * 0.08; });
+    }
+
     var labels = Array.prototype.map.call(host.querySelectorAll('[data-anchor]'), function (el) {
       return { el: el, key: el.getAttribute('data-anchor') };
     });
     var v = new THREE.Vector3();
 
-    // ---- drag to rotate (horizontal), gentle auto-rotation ----
+    // drag (framed figures only; the hero sits behind text)
     var rotY = 0.6, velY = 0, dragging = false, lastX = 0, idleSince = 0;
     var canvas = renderer.domElement;
-    canvas.addEventListener('pointerdown', function (e) {
-      dragging = true; lastX = e.clientX; velY = 0;
-      host.classList.add('is-touched');
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      var dx = e.clientX - lastX; lastX = e.clientX;
-      velY = dx * 0.006; rotY += velY;
-      if (reduced) render();
-    });
-    var end = function () { dragging = false; idleSince = performance.now(); };
-    canvas.addEventListener('pointerup', end);
-    canvas.addEventListener('pointercancel', end);
+    if (!hero) {
+      canvas.addEventListener('pointerdown', function (e) {
+        dragging = true; lastX = e.clientX; velY = 0;
+        host.classList.add('is-touched');
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - lastX; lastX = e.clientX;
+        velY = dx * 0.006; rotY += velY;
+        if (reduced) render(0);
+      });
+      var end = function () { dragging = false; idleSince = performance.now(); };
+      canvas.addEventListener('pointerup', end);
+      canvas.addEventListener('pointercancel', end);
+    }
 
-    // ---- sizing ----
+    // scroll: speed boost + hero lift
+    var boost = 0, lastScroll = window.scrollY, scrollP = 0;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      boost = Math.min(1.6, boost + Math.abs(y - lastScroll) * 0.0016);
+      lastScroll = y;
+      if (hero) scrollP = Math.min(1, y / Math.max(1, host.clientHeight));
+    }, { passive: true });
+
+    var base = { x: 0, y: 0, s: 1 };
     function resize() {
       var w = host.clientWidth, h = host.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      // keep the figure's height in view regardless of aspect
-      camera.position.z = fig.fit / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.max(1, 0.8 / camera.aspect);
+      var tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      if (hero) {
+        camera.position.z = 26;
+        var halfW = tan * camera.position.z * camera.aspect;
+        if (camera.aspect > 1.1) { base.x = halfW * 0.4; base.y = 0; base.s = 1; }
+        else { base.x = 0; base.y = 0; base.s = 0.72; }
+      } else {
+        camera.position.z = fig.fit / tan * Math.max(1, 0.8 / camera.aspect);
+      }
+      pivot.scale.setScalar(base.s);
       scene.fog.near = camera.position.z - 3;
-      scene.fog.far = camera.position.z + 7;
+      scene.fog.far = camera.position.z + (hero ? 11 : 7);
       camera.updateProjectionMatrix();
-      if (reduced) render();
+      if (reduced) render(0);
     }
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
     else window.addEventListener('resize', resize);
     resize();
 
-    // ---- draw-in progress (runs once when the figure is first seen) ----
-    var progress = reduced ? 1 : 0, started = reduced, t0 = 0;
+    var progress = reduced ? 1 : 0, started = reduced, t0 = 0, time = 0, last = performance.now();
+    var px = 0, py = 0;
 
-    function render() {
+    function render(dt) {
+      px += (pointer.x - px) * 0.05;
+      py += (pointer.y - py) * 0.05;
       pivot.rotation.y = rotY;
-      fig.update(progress, rotY);
+      pivot.rotation.x = py * (hero ? 0.12 : 0.18);
+      if (hero) {
+        pivot.position.x = base.x + px * 0.5;
+        pivot.position.y = base.y + scrollP * 6 - py * 0.35;
+        camera.position.x = px * 0.9;
+        camera.position.y = -py * 0.5;
+        camera.lookAt(pivot.position.x * 0.25, 0, 0);
+        canvas.style.opacity = String(1 - scrollP * 0.9);
+      } else {
+        camera.position.x = px * 0.7;
+        camera.position.y = -py * 0.45;
+        camera.lookAt(0, 0, 0);
+      }
+      fig.update(progress, dt, boost);
+      extras.forEach(function (fn) { fn(dt, time); });
       renderer.render(scene, camera);
+
       if (labels.length) {
         var w = host.clientWidth, h = host.clientHeight;
         labels.forEach(function (l) {
@@ -123,8 +325,9 @@
           if (!a) return;
           v.copy(a.point).project(camera);
           var x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h;
+          var inside = x > 8 && x + l.el.offsetWidth < w - 8 && y > 8 && y < h - 8;
           l.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - 7).toFixed(1) + 'px)';
-          l.el.classList.toggle('on', progress > 0.85 && a.visible);
+          l.el.classList.toggle('on', progress > 0.85 && a.visible && inside && scrollP < 0.3);
         });
       }
     }
@@ -132,18 +335,22 @@
     var visible = true, running = false;
     function tick(now) {
       if (!visible || document.hidden) { running = false; return; }
-      if (started && progress < 1) progress = Math.min(1, (now - t0) / 2200);
+      var dt = Math.min(0.05, (now - last) / 1000); last = now;
+      time += dt;
+      if (started && progress < 1) progress = Math.min(1, (now - t0) / 2400);
+      boost *= 0.95;
       if (!dragging) {
         velY *= 0.94;
-        var auto = now - idleSince > 1500 ? 0.0022 : 0;
+        var auto = (hero || now - idleSince > 1500) ? (0.14 + boost * 1.3) * dt : 0;
         rotY += velY + auto;
       }
-      render();
+      render(dt);
       requestAnimationFrame(tick);
     }
     function start() {
       if (running || reduced) return;
       running = true;
+      last = performance.now();
       requestAnimationFrame(tick);
     }
 
@@ -152,44 +359,37 @@
         visible = entries[0].isIntersecting;
         if (visible && !started) { started = true; t0 = performance.now(); }
         if (visible) start();
-      }, { threshold: 0.2 }).observe(host);
+      }, { threshold: 0.15 }).observe(host);
     } else { started = true; t0 = performance.now(); }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
 
-    if (reduced) render(); else start();
+    if (reduced) render(0); else start();
   }
 
-  var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
-
   // ------------------------------------------------------------------
-  // Fig. DNA double helix — two ink backbones, coloured base pairs,
-  // dashed helix axis. Base pairs draw in from bottom to top.
+  // DNA double helix
   // ------------------------------------------------------------------
-  function helix(root, rand) {
+  function helix(root, rand, o) {
     var g = new THREE.Group();
-    g.rotation.z = 0.18;
+    g.rotation.z = o.hero ? 0.32 : 0.18;
     root.add(g);
-    var N = 64, H = 13, R = 1.9, turns = 2.6;
+    var N = o.hero ? 120 : 64, H = o.hero ? 24 : 13, R = o.hero ? 2.2 : 1.9, turns = o.hero ? 4.6 : 2.6;
     var A = [], B = [];
     for (var i = 0; i < N; i++) {
       var t = i / (N - 1), y = (t - 0.5) * H, a = t * turns * Math.PI * 2;
       A.push(new THREE.Vector3(Math.cos(a) * R, y, Math.sin(a) * R));
-      // minor/major groove: second strand offset by ~150°, not 180°
       B.push(new THREE.Vector3(Math.cos(a + 2.6) * R, y, Math.sin(a + 2.6) * R));
     }
 
     var inkMat = flat(INK);
     var tubes = [A, B].map(function (pts) {
-      var curve = new THREE.CatmullRomCurve3(pts);
-      var geo = new THREE.TubeGeometry(curve, 320, 0.075, 8, false);
-      var mesh = new THREE.Mesh(geo, inkMat);
-      g.add(mesh);
+      var geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), N * 5, 0.075, 8, false);
+      g.add(new THREE.Mesh(geo, inkMat));
       return { geo: geo, total: geo.index.count };
     });
 
-    // base pairs: each rung is two halves in complementary colours
     var pairs = [[GREEN, CORAL], [CORAL, GREEN], [TEAL, SLATE], [SLATE, TEAL]];
-    var rungs = [];
+    var rungs = [], paths = [A, B, A.slice().reverse(), B.slice().reverse()];
     for (i = 1; i < N - 1; i += 2) {
       var p = pairs[Math.floor(rand() * pairs.length)];
       var mid = A[i].clone().lerp(B[i], 0.5);
@@ -202,26 +402,27 @@
       r.visible = false;
       g.add(r);
       rungs.push(r);
+      paths.push([A[i], B[i]]);
     }
 
-    // helix axis
     var axisGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -H / 2 - 0.8, 0), new THREE.Vector3(0, H / 2 + 0.8, 0)]);
     var axis = new THREE.Line(axisGeo, new THREE.LineDashedMaterial({ color: INK, dashSize: 0.22, gapSize: 0.18, transparent: true, opacity: 0.45 }));
     axis.computeLineDistances();
     g.add(axis);
 
+    var signals = buildSignals(g, paths, o.hero ? 26 : 12, rand, { bias: 0.75, biasCount: 4, speed: 9, core: 0.2, halo: 0.8 });
+    signals.setVisible(false);
+
     var camLocal = new THREE.Vector3(), tmp = new THREE.Vector3();
     return {
       fit: H * 0.58,
-      update: function (p) {
+      update: function (p, dt, boost) {
         var e = easeOut(p);
-        tubes.forEach(function (tb) {
-          var n = Math.floor((tb.total / 3) * e) * 3;
-          tb.geo.setDrawRange(0, n);
-        });
+        tubes.forEach(function (tb) { tb.geo.setDrawRange(0, Math.floor((tb.total / 3) * e) * 3); });
         var yMax = -H / 2 + e * H;
         rungs.forEach(function (r) { r.visible = r.userData.y <= yMax; });
         axis.material.opacity = 0.45 * e;
+        if (p >= 1) { signals.setVisible(true); signals.update(dt * (1 + boost * 2)); }
       },
       anchor: function (key, camera) {
         g.updateMatrixWorld();
@@ -229,77 +430,100 @@
         g.worldToLocal(camLocal);
         camLocal.y = 0; camLocal.normalize();
         if (key === 'backbone') {
-          // point on the strand closest to the viewer, upper third
           var best = null, bestD = -Infinity;
-          for (var i = Math.floor(N * 0.62); i < Math.floor(N * 0.8); i++) {
+          for (var i = Math.floor(N * 0.56); i < Math.floor(N * 0.7); i++) {
             var d = A[i].x * camLocal.x + A[i].z * camLocal.z;
             if (d > bestD) { bestD = d; best = A[i]; }
           }
-          return { point: g.localToWorld(tmp.copy(best)), visible: bestD > 0.6 };
+          return { point: g.localToWorld(tmp.copy(best)), visible: bestD > R * 0.3 };
         }
         if (key === 'pair') {
-          var k = Math.floor(rungs.length * 0.32), rr = rungs[k];
+          var rr = rungs[Math.floor(rungs.length * 0.36)];
           var m = rr.children[0].position.clone().lerp(rr.children[1].position, 0.5);
           return { point: g.localToWorld(tmp.copy(m)), visible: true };
         }
-        if (key === 'axis') {
-          return { point: g.localToWorld(tmp.set(0, -H / 2 - 0.35, 0)), visible: true };
-        }
+        if (key === 'axis') return { point: g.localToWorld(tmp.set(0, -H / 2 - 0.35, 0)), visible: true };
         return null;
       }
     };
   }
 
   // ------------------------------------------------------------------
-  // Fig. Ball-and-stick molecule (illustrative), outlined atoms.
-  // Atoms appear in the order they were bonded.
+  // Ball-and-stick molecule with electron orbits and signals along bonds
   // ------------------------------------------------------------------
   function molecule(root, rand) {
     var g = new THREE.Group();
     root.add(g);
-    var atoms = [{ p: new THREE.Vector3(), kind: 0, parent: -1 }];
-    var target = 26, guard = 0;
-    while (atoms.length < target && guard++ < 5000) {
+    var atoms = [{ p: new THREE.Vector3(), kind: 0, parent: -1 }], guard = 0;
+    while (atoms.length < 26 && guard++ < 5000) {
       var pi = Math.floor(rand() * atoms.length), parent = atoms[pi];
       var dir = new THREE.Vector3(rand() - 0.5, (rand() - 0.5) * 0.8, rand() - 0.5).normalize();
       var p = parent.p.clone().addScaledVector(dir, 1.35);
-      if (p.length() > 3.6) continue;
-      if (!atoms.every(function (a) { return a.p.distanceTo(p) > 1.2; })) continue;
+      if (p.length() > 3.4) continue;
+      if (!atoms.every(function (a) { return a.p.distanceTo(p) > 1.15; })) continue;
       var r = rand();
       atoms.push({ p: p, kind: r < 0.55 ? 0 : r < 0.72 ? 1 : r < 0.86 ? 2 : 3, parent: pi });
     }
-    // kind: 0 carbon (paper), 1 oxygen (coral), 2 nitrogen (teal), 3 hydrogen (small, paper)
     var fills = [PAPER, CORAL, TEAL, PAPER], sizes = [0.27, 0.26, 0.26, 0.16];
-    var bondMat = flat(INK);
-    var nodes = atoms.map(function (a, i) {
+    var bondMat = flat(INK), paths = [];
+    var nodes = atoms.map(function (a) {
       var grp = new THREE.Group();
       grp.add(inkBall(sizes[a.kind], fills[a.kind]));
       grp.position.copy(a.p);
       if (a.parent >= 0) {
-        var b = rod(atoms[a.parent].p.clone().sub(a.p), new THREE.Vector3(), 0.05, bondMat);
-        grp.add(b);
+        grp.add(rod(atoms[a.parent].p.clone().sub(a.p), new THREE.Vector3(), 0.05, bondMat));
+        paths.push([atoms[a.parent].p, a.p]);
+        paths.push([a.p, atoms[a.parent].p]);
       }
       grp.scale.setScalar(0.0001);
       g.add(grp);
       return grp;
     });
+
+    // electron orbits
+    var orbits = [];
+    [[1.2, 0.2, CORAL], [0.3, 1.0, TEAL], [-0.7, -0.5, GREEN]].forEach(function (cfg, i) {
+      var rad = 3.85 + i * 0.2;
+      var pv = new THREE.Group();
+      pv.rotation.set(cfg[0], cfg[1], 0);
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.012, 6, 200),
+        new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0.35 }));
+      pv.add(ring);
+      var spin = new THREE.Group();
+      var e = inkBall(0.12, cfg[2]);
+      e.position.set(rad, 0, 0);
+      spin.add(e);
+      pv.add(spin);
+      pv.scale.setScalar(0.0001);
+      root.add(pv);
+      orbits.push({ pv: pv, spin: spin, speed: 0.6 + i * 0.25 });
+    });
+
+    var signals = buildSignals(g, paths, 10, rand, { speed: 1.2, core: 0.16, halo: 0.6 });
+    signals.setVisible(false);
     g.rotation.x = 0.25;
+
     return {
-      fit: 5.3,
-      update: function (p) {
+      fit: 6.1,
+      update: function (p, dt, boost) {
         var n = atoms.length;
         nodes.forEach(function (node, i) {
           var s = Math.min(1, Math.max(0, p * (n + 4) - i) / 4);
           node.scale.setScalar(Math.max(0.0001, easeOut(s)));
         });
+        var os = easeOut(Math.min(1, Math.max(0, (p - 0.6) / 0.4)));
+        orbits.forEach(function (o) {
+          o.pv.scale.setScalar(Math.max(0.0001, os));
+          o.spin.rotation.z += dt * o.speed * (1 + boost * 2);
+        });
+        if (p >= 1) { signals.setVisible(true); signals.update(dt * (1 + boost * 2)); }
       },
       anchor: function () { return null; }
     };
   }
 
   // ------------------------------------------------------------------
-  // Fig. Artificial neural network — layered, like a textbook diagram:
-  // input → hidden → hidden → output, weights as hairlines, signals as dots.
+  // Layered neural network; signals walk from input to output
   // ------------------------------------------------------------------
   function network(root, rand) {
     var g = new THREE.Group();
@@ -308,22 +532,21 @@
     layers.forEach(function (count, li) {
       var col = [];
       for (var j = 0; j < count; j++) {
-        var y = (j - (count - 1) / 2) * 0.82;
-        var z = (rand() - 0.5) * 1.2;
-        col.push(new THREE.Vector3((li - (layers.length - 1) / 2) * gapX, y, z));
+        col.push(new THREE.Vector3((li - (layers.length - 1) / 2) * gapX, (j - (count - 1) / 2) * 0.82, (rand() - 0.5) * 1.2));
       }
       nodes.push(col);
     });
 
-    var pos = [], col = [], edges = [];
+    var pos = [], col = [], links = [];
     for (var li = 0; li < layers.length - 1; li++) {
-      nodes[li].forEach(function (a) {
-        nodes[li + 1].forEach(function (b) {
+      links.push([]);
+      nodes[li].forEach(function (a, ai) {
+        nodes[li + 1].forEach(function (b, bi) {
           if (rand() < 0.62) {
             pos.push(a.x, a.y, a.z, b.x, b.y, b.z);
             var c = INK.clone().lerp(PAPER, 0.55 + rand() * 0.3);
             col.push(c.r, c.g, c.b, c.r, c.g, c.b);
-            edges.push({ a: a, b: b, layer: li });
+            links[li].push([ai, bi]);
           }
         });
       });
@@ -331,11 +554,9 @@
     var lg = new THREE.BufferGeometry();
     lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     lg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    var lines = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true }));
-    g.add(lines);
+    g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true })));
 
-    var fills = [GREEN, PAPER, PAPER, CORAL];
-    var balls = [];
+    var fills = [GREEN, PAPER, PAPER, CORAL], balls = [];
     nodes.forEach(function (column, li) {
       column.forEach(function (p) {
         var b = inkBall(0.14, fills[li]);
@@ -347,41 +568,32 @@
       });
     });
 
-    // travelling signals
-    var signals = [];
-    var sigMat = flat(TEAL), sigGeo = new THREE.SphereGeometry(0.07, 10, 8);
-    for (var s = 0; s < 14; s++) {
-      var m = new THREE.Mesh(sigGeo, sigMat);
-      m.visible = false;
-      g.add(m);
-      signals.push({ m: m, e: edges[Math.floor(rand() * edges.length)], t: rand() });
+    // random walks input → output
+    var paths = [];
+    for (var w = 0; w < 40; w++) {
+      var idx = Math.floor(rand() * layers[0]), path = [nodes[0][idx]];
+      for (li = 0; li < layers.length - 1; li++) {
+        var out = links[li].filter(function (l) { return l[0] === idx; });
+        if (!out.length) break;
+        idx = out[Math.floor(rand() * out.length)][1];
+        path.push(nodes[li + 1][idx]);
+      }
+      if (path.length > 1) paths.push(path);
     }
-    var last = performance.now();
+    var signals = buildSignals(g, paths, 16, rand, { speed: 1.1, core: 0.15, halo: 0.55 });
+    signals.setVisible(false);
 
     g.rotation.y = -0.35;
     return {
       fit: 4.4,
-      update: function (p) {
+      update: function (p, dt, boost) {
         var nL = layers.length;
         balls.forEach(function (b) {
           var s = Math.min(1, Math.max(0, p * (nL + 1) - b.userData.layer));
           b.scale.setScalar(Math.max(0.0001, easeOut(s)));
         });
         lg.setDrawRange(0, Math.floor((pos.length / 3) * Math.min(1, p * 1.25) / 2) * 2);
-        var now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
-        signals.forEach(function (sg) {
-          if (p < 1) return;
-          sg.t += dt * 0.8;
-          if (sg.t > 1) {
-            // continue into the next layer when possible
-            var nextLayer = sg.e.layer + 1, from = sg.e.b;
-            var options = edges.filter(function (e) { return e.layer === nextLayer && e.a === from; });
-            sg.e = options.length ? options[Math.floor(rand() * options.length)] : edges.filter(function (e) { return e.layer === 0; })[Math.floor(rand() * 20)] || edges[0];
-            sg.t = 0;
-          }
-          sg.m.visible = true;
-          sg.m.position.copy(sg.e.a).lerp(sg.e.b, sg.t);
-        });
+        if (p >= 1) { signals.setVisible(true); signals.update(dt * (1 + boost * 2)); }
       },
       anchor: function () { return null; }
     };

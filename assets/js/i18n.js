@@ -40,9 +40,12 @@ var translations = {
   "home.cta.domains": { fr: "Domaines de recherche", en: "Research areas" },
   "home.cta.news":    { fr: "Journée doctorale 2026", en: "Doctoral Day 2026" },
   "home.fig1": {
-    fr: "<b>Fig. 1</b> — Double hélice d'ADN, modèle 3D interactif. Faites glisser pour la faire pivoter.",
-    en: "<b>Fig. 1</b> — DNA double helix, interactive 3D model. Drag to rotate it."
+    fr: "<b>Fig. 1</b> — Double hélice d'ADN, modèle 3D animé.",
+    en: "<b>Fig. 1</b> — DNA double helix, animated 3D model."
   },
+  "num.phd":     { fr: "Doctorants", en: "PhD students" },
+  "num.teams":   { fr: "Équipes de recherche", en: "Research teams" },
+  "num.domains": { fr: "Domaines de recherche", en: "Research areas" },
   "fig.backbone": { fr: "A · squelette sucre-phosphate", en: "A · sugar-phosphate backbone" },
   "fig.pair":     { fr: "B · paire de bases", en: "B · base pair" },
   "fig.axis":     { fr: "C · axe de l'hélice", en: "C · helix axis" },
@@ -284,6 +287,7 @@ function applyTranslations(lang) {
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-pressed', String(on));
   });
+  document.dispatchEvent(new CustomEvent('i18n:applied', { detail: { lang: lang } }));
 }
 
 function setLang(lang) {

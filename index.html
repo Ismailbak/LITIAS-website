@@ -61,10 +61,10 @@
   </nav>
 
   <main id="main">
-    <section class="hero">
-      <div class="container">
-        <div class="hero__grid">
-          <div data-reveal>
+    <section class="hero hero--stage">
+      <div class="hero__top">
+        <div class="container hero__inner">
+          <div class="hero__text" data-reveal>
             <p class="kicker"><b>LITIAS</b><span data-i18n="home.kicker">Laboratoire de recherche — Casablanca, depuis 2026</span></p>
             <h1 class="headline" data-i18n="home.headline" data-i18n-html>Innover en santé grâce à l'<em>intelligence artificielle</em> et aux données cliniques.</h1>
             <p class="standfirst" data-i18n="home.standfirst">Rattaché à la Faculté de Médecine et de Pharmacie de Casablanca et affilié au CHU Ibn Rochd, le LITIAS réunit chercheurs, cliniciens et ingénieurs autour des données de santé.</p>
@@ -73,18 +73,18 @@
               <a href="blog.html" class="arrow-link"><span data-i18n="home.cta.news">Journée doctorale 2026</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
           </div>
-        <figure class="figure" data-reveal>
-          <div class="figure__frame figure__frame--3d" data-scene="helix">
-            <div class="fig-labels" aria-hidden="true">
-              <span class="fig-label" data-anchor="backbone"><i></i><b data-i18n="fig.backbone">A · squelette sucre-phosphate</b></span>
-              <span class="fig-label" data-anchor="pair"><i></i><b data-i18n="fig.pair">B · paire de bases</b></span>
-              <span class="fig-label" data-anchor="axis"><i></i><b data-i18n="fig.axis">C · axe de l'hélice</b></span>
-            </div>
-            <span class="figure__hint" data-i18n="common.drag">← glisser pour pivoter →</span>
-          </div>
-          <figcaption data-i18n="home.fig1" data-i18n-html><b>Fig. 1</b> — Double hélice d’ADN, modèle 3D interactif. Faites glisser pour la faire pivoter.</figcaption>
-        </figure>
         </div>
+        <div class="stage" data-scene="helix" data-hero-scene>
+          <div class="stage__grid" aria-hidden="true"></div>
+          <div class="stage__fade" aria-hidden="true"></div>
+          <div class="fig-labels" aria-hidden="true">
+            <span class="fig-label" data-anchor="backbone"><i></i><b data-i18n="fig.backbone">A · squelette sucre-phosphate</b></span>
+            <span class="fig-label" data-anchor="pair"><i></i><b data-i18n="fig.pair">B · paire de bases</b></span>
+          </div>
+          <p class="stage__caption" data-i18n="home.fig1" data-i18n-html><b>Fig. 1</b> — Double hélice d’ADN, modèle 3D animé.</p>
+        </div>
+      </div>
+      <div class="container">
 
         <dl class="meta" data-reveal>
           <div><dt data-i18n="meta.parent">Rattachement</dt><dd>FMPC – UH2C</dd></div>
@@ -153,6 +153,11 @@
               <div class="person" data-reveal><h3 class="person__name">Ismail Bakraoui</h3><p class="person__role" data-i18n="phd.m">Doctorant</p></div>
               <div class="person" data-reveal><h3 class="person__name">Khaoula Achhoumate</h3><p class="person__role" data-i18n="phd.f">Doctorante</p></div>
               <div class="person" data-reveal><h3 class="person__name">Aya Aafifi</h3><p class="person__role" data-i18n="phd.f">Doctorante</p></div>
+            </div>
+            <div class="numbers" data-reveal>
+              <div><strong data-count="3">3</strong><span data-i18n="num.phd">Doctorants</span></div>
+              <div><strong data-count="3">3</strong><span data-i18n="num.teams">Équipes de recherche</span></div>
+              <div><strong data-count="5">5</strong><span data-i18n="num.domains">Domaines de recherche</span></div>
             </div>
             <p style="margin-top:2rem" data-reveal><a href="teams.html" class="arrow-link"><span data-i18n="home.s3.more">L'équipe et les axes de recherche</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
           </div>
