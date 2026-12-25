@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LITIAS — Living 3D figures on a dark stage.
+   LITIAS — Living 3D figures, light and dark themes.
    Markup:
      <div class="stage" data-scene="helix" data-hero-scene>   full-bleed hero
      <div class="figure__frame figure__frame--3d" data-scene="helix|molecule|network">
@@ -7,28 +7,44 @@
 
    Motion: draw-in on first view, gentle auto-rotation, mouse parallax,
    scroll speeds the rotation up (and lifts the hero), signals travel
-   along strands / bonds / connections. Light lines, one green accent,
-   a soft halo on moving signals only.
+   along strands / bonds / connections. One green accent.
+   Colours follow html[data-theme] and switch live on the 'theme:change' event.
    ========================================================================== */
 (function () {
   'use strict';
   if (typeof THREE === 'undefined') return;
 
-  var DARK = new THREE.Color('#0a0d12');     // outlines
-  var FG = new THREE.Color('#e3e9f0');       // strands, atoms
-  var GREEN = new THREE.Color('#9fd16f');    // the accent
-  var TEAL = new THREE.Color('#6cc0d6');
-  var SLATE = new THREE.Color('#4b5564');
-  var STEEL = new THREE.Color('#8994a3');
+  // One shared Color per role: materials point at these objects, so a theme
+  // switch only has to .set() them (vertex colours are rewritten separately).
+  var THEMES = {
+    light: { outline: '#16202c', fg: '#16202c', atom: '#ffffff', accent: '#5e9a32', teal: '#2a86a3', slate: '#c9d0d8', steel: '#8a95a3', bond: '#8a95a3' },
+    dark:  { outline: '#0a0d12', fg: '#e3e9f0', atom: '#e3e9f0', accent: '#9fd16f', teal: '#6cc0d6', slate: '#4b5564', steel: '#8994a3', bond: '#4b5564' }
+  };
+  var DARK = new THREE.Color(), FG = new THREE.Color(), ATOM = new THREE.Color(), GREEN = new THREE.Color(),
+      TEAL = new THREE.Color(), SLATE = new THREE.Color(), STEEL = new THREE.Color(), BOND = new THREE.Color();
   var SIGNALS = [GREEN, FG, GREEN, TEAL];
+  function themeName() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function setPalette(name) {
+    var t = THEMES[name];
+    DARK.set(t.outline); FG.set(t.fg); ATOM.set(t.atom); GREEN.set(t.accent);
+    TEAL.set(t.teal); SLATE.set(t.slate); STEEL.set(t.steel); BOND.set(t.bond);
+  }
+  setPalette(themeName());
+  var THEME = themeName();
+  // per-figure callbacks run after a theme switch (vertex colours, blending, opacity)
+  var REG = [];
+  function onTheme(fn) { REG.push(fn); fn(THEME); }
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = window.matchMedia('(max-width: 720px)').matches;
   var UP = new THREE.Vector3(0, 1, 0);
 
   // shared pointer (normalised -1..1)
+  // On touch screens a finger is not a cursor: the figures sway on their own instead.
   var pointer = { x: 0, y: 0 };
+  var coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
@@ -43,7 +59,7 @@
     };
   }
   var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
-  function flat(color) { return new THREE.MeshBasicMaterial({ color: color }); }
+  function flat(color) { var m = new THREE.MeshBasicMaterial(); m.color = color; return m; }
 
   function rod(a, b, radius, material) {
     var len = a.distanceTo(b);
@@ -58,7 +74,9 @@
     var g = new THREE.Group();
     var geo = new THREE.SphereGeometry(radius, 24, 18);
     g.add(new THREE.Mesh(geo, flat(fill)));
-    var hull = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: DARK, side: THREE.BackSide }));
+    var hullMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide });
+    hullMat.color = DARK;
+    var hull = new THREE.Mesh(geo, hullMat);
     hull.scale.setScalar(1.14);
     g.add(hull);
     return g;
@@ -86,20 +104,34 @@
   var DOT = dotTexture(false), SOFT = dotTexture(true);
 
   function pointsMat(size, opacity, soft) {
-    return new THREE.PointsMaterial({ size: size, map: soft ? SOFT : DOT, vertexColors: true, transparent: true, opacity: opacity, depthWrite: false, sizeAttenuation: true, blending: soft ? THREE.AdditiveBlending : THREE.NormalBlending });
+    return new THREE.PointsMaterial({ size: size, map: soft ? SOFT : DOT, vertexColors: true, transparent: true, opacity: opacity, depthWrite: false, sizeAttenuation: true });
   }
 
   function pointCloud(list, colors, material) {
     var geo = new THREE.BufferGeometry();
     var pos = new Float32Array(list.length * 3), col = new Float32Array(list.length * 3);
-    list.forEach(function (p, i) {
-      pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z;
-      var c = colors[i] || colors;
-      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-    });
+    list.forEach(function (p, i) { pos[i * 3] = p.x; pos[i * 3 + 1] = p.y; pos[i * 3 + 2] = p.z; });
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    return new THREE.Points(geo, material);
+    var pts = new THREE.Points(geo, material);
+    // colours: array of Colors, or a function(i) -> Color, re-read on theme switch
+    onTheme(function () {
+      for (var i = 0; i < list.length; i++) {
+        var c = typeof colors === 'function' ? colors(i) : colors[i];
+        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      }
+      geo.attributes.color.needsUpdate = true;
+    });
+    return pts;
+  }
+
+  // soft halo: additive glow on dark, plain translucent dot on light
+  function haloStyle(mat, darkOp, lightOp) {
+    onTheme(function (name) {
+      mat.blending = name === 'dark' ? THREE.AdditiveBlending : THREE.NormalBlending;
+      mat.opacity = name === 'dark' ? darkOp : lightOp;
+      mat.needsUpdate = true;
+    });
   }
 
   // Signals: coloured dots that travel along polylines (strands, bonds, layers)
@@ -117,7 +149,9 @@
       cols.push(SIGNALS[i % SIGNALS.length]);
     }
     var core = pointCloud(list, cols, pointsMat(o.core || 0.2, 1, false));
-    var halo = new THREE.Points(core.geometry, pointsMat(o.halo || 0.7, 0.4, true));
+    var haloMat = pointsMat(o.halo || 0.7, 0.4, true);
+    haloStyle(haloMat, 0.4, 0.22);
+    var halo = new THREE.Points(core.geometry, haloMat);
     halo.renderOrder = 2; core.renderOrder = 3;
     parent.add(halo); parent.add(core);
     var pos = core.geometry.attributes.position;
@@ -147,7 +181,7 @@
       nodes.push(new THREE.Vector3(v.x * rx, v.y * ry, v.z * rz));
       vel.push(new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(0.35));
     }
-    var dots = pointCloud(nodes, nodes.map(function () { return STEEL; }), pointsMat(0.12, 0.7, false));
+    var dots = pointCloud(nodes, function () { return STEEL; }, pointsMat(0.12, 0.7, false));
     parent.add(dots);
     var maxSeg = n * 6, lpos = new Float32Array(maxSeg * 6), lcol = new Float32Array(maxSeg * 6);
     var lg = new THREE.BufferGeometry();
@@ -186,12 +220,12 @@
   }
 
   function buildDust(parent, rand, n, bg) {
-    var list = [], cols = [];
+    var list = [], mix = [], c = new THREE.Color();
     for (var i = 0; i < n; i++) {
       list.push(new THREE.Vector3((rand() - 0.5) * 44, (rand() - 0.5) * 26, (rand() - 0.5) * 16 - 4));
-      cols.push(bg.clone().lerp(FG, 0.12 + rand() * 0.3));
+      mix.push(0.12 + rand() * 0.3);
     }
-    var dust = pointCloud(list, cols, pointsMat(0.06, 1, false));
+    var dust = pointCloud(list, function (i) { return c.copy(bg).lerp(FG, mix[i]); }, pointsMat(0.06, 1, false));
     parent.add(dust);
     return function (t) { dust.rotation.y = t * 0.01; };
   }
@@ -202,7 +236,7 @@
       if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) return new THREE.Color(c);
       el = el.parentElement;
     }
-    return new THREE.Color('#0a0d12');
+    return new THREE.Color(themeName() === 'dark' ? '#0a0d12' : '#f6f7f9');
   }
 
   // ---------- one figure ----------
@@ -217,6 +251,8 @@
     var bg = bgOf(host);
     var scene = new THREE.Scene();
     scene.fog = new THREE.Fog(bg, 13, 24);
+    REG = [];
+    var themed = REG;
     var camera = new THREE.PerspectiveCamera(32, 1, 0.1, 120);
     camera.position.set(0, 0, 18);
 
@@ -241,33 +277,23 @@
     });
     var v = new THREE.Vector3();
 
-    // drag (framed figures only; the hero sits behind text)
-    var rotY = 0.6, velY = 0, dragging = false, lastX = 0, idleSince = 0;
+    // no dragging: the figures turn on their own (faster while the page scrolls)
+    var rotY = 0.6;
     var canvas = renderer.domElement;
-    if (!hero) {
-      canvas.addEventListener('pointerdown', function (e) {
-        dragging = true; lastX = e.clientX; velY = 0;
-        host.classList.add('is-touched');
-        canvas.setPointerCapture(e.pointerId);
-      });
-      canvas.addEventListener('pointermove', function (e) {
-        if (!dragging) return;
-        var dx = e.clientX - lastX; lastX = e.clientX;
-        velY = dx * 0.006; rotY += velY;
-        if (reduced) render(0);
-      });
-      var end = function () { dragging = false; idleSince = performance.now(); };
-      canvas.addEventListener('pointerup', end);
-      canvas.addEventListener('pointercancel', end);
-    }
 
     // scroll: speed boost + hero lift
     var boost = 0, lastScroll = window.scrollY, scrollP = 0;
+    // how far the stage itself has left the top of the viewport (0..1); on phones
+    // the stage sits below the headline, so page scroll alone would fade it too early
+    function measureScroll() {
+      var r = host.getBoundingClientRect();
+      scrollP = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
+    }
     window.addEventListener('scroll', function () {
       var y = window.scrollY;
       boost = Math.min(1.6, boost + Math.abs(y - lastScroll) * 0.0016);
       lastScroll = y;
-      if (hero) scrollP = Math.min(1, y / Math.max(1, host.clientHeight));
+      if (hero) measureScroll();
     }, { passive: true });
 
     var base = { x: 0, y: 0, s: 1 };
@@ -294,13 +320,16 @@
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
     else window.addEventListener('resize', resize);
     resize();
+    if (hero) measureScroll();
 
     var progress = reduced ? 1 : 0, started = reduced, t0 = 0, time = 0, last = performance.now();
     var px = 0, py = 0;
 
     function render(dt) {
-      px += (pointer.x - px) * 0.05;
-      py += (pointer.y - py) * 0.05;
+      var tx = pointer.x, ty = pointer.y;
+      if (coarse) { tx = Math.sin(time * 0.35) * 0.5; ty = Math.sin(time * 0.23 + 1) * 0.3; }
+      px += (tx - px) * 0.05;
+      py += (ty - py) * 0.05;
       pivot.rotation.y = rotY;
       pivot.rotation.x = py * (hero ? 0.12 : 0.18);
       if (hero) {
@@ -340,11 +369,7 @@
       time += dt;
       if (started && progress < 1) progress = Math.min(1, (now - t0) / 2400);
       boost *= 0.95;
-      if (!dragging) {
-        velY *= 0.94;
-        var auto = (hero || now - idleSince > 1500) ? (0.14 + boost * 1.3) * dt : 0;
-        rotY += velY + auto;
-      }
+      rotY += (0.14 + boost * 1.3) * dt;
       render(dt);
       requestAnimationFrame(tick);
     }
@@ -365,7 +390,22 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
 
     if (reduced) render(0); else start();
+
+    INSTANCES.push(function () {
+      bg.copy(bgOf(host));
+      scene.fog.color.copy(bg);
+      themed.forEach(function (fn) { fn(THEME); });
+      render(0);
+    });
   }
+
+  var INSTANCES = [];
+  document.addEventListener('theme:change', function () {
+    THEME = themeName();
+    setPalette(THEME);
+    // wait a frame so the new CSS background is what bgOf() reads
+    requestAnimationFrame(function () { INSTANCES.forEach(function (fn) { fn(); }); });
+  });
 
   // ------------------------------------------------------------------
   // DNA double helix
@@ -383,7 +423,9 @@
     }
 
     var strandMat = flat(FG);
-    var sheenMat = new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false });
+    var sheenMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false });
+    sheenMat.color = GREEN;
+    haloStyle(sheenMat, 0.07, 0.09);
     var tubes = [];
     [A, B].forEach(function (pts) {
       var curve = new THREE.CatmullRomCurve3(pts);
@@ -402,8 +444,8 @@
       var r = new THREE.Group();
       r.add(rod(A[i], mid, 0.06, flat(p[0])));
       r.add(rod(mid, B[i], 0.06, flat(p[1])));
-      r.add(inkBall(0.1, FG).translateX(A[i].x).translateY(A[i].y).translateZ(A[i].z));
-      r.add(inkBall(0.1, FG).translateX(B[i].x).translateY(B[i].y).translateZ(B[i].z));
+      r.add(inkBall(0.1, ATOM).translateX(A[i].x).translateY(A[i].y).translateZ(A[i].z));
+      r.add(inkBall(0.1, ATOM).translateX(B[i].x).translateY(B[i].y).translateZ(B[i].z));
       r.userData.y = A[i].y;
       r.visible = false;
       g.add(r);
@@ -412,7 +454,11 @@
     }
 
     var axisGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -H / 2 - 0.8, 0), new THREE.Vector3(0, H / 2 + 0.8, 0)]);
-    var axis = new THREE.Line(axisGeo, new THREE.LineDashedMaterial({ color: FG, dashSize: 0.22, gapSize: 0.18, transparent: true, opacity: 0.2 }));
+    var axisMat = new THREE.LineDashedMaterial({ dashSize: 0.22, gapSize: 0.18, transparent: true, opacity: 0 });
+    axisMat.color = FG;
+    var axisOp = 0.2;
+    onTheme(function (name) { axisOp = name === 'dark' ? 0.2 : 0.35; });
+    var axis = new THREE.Line(axisGeo, axisMat);
     axis.computeLineDistances();
     g.add(axis);
 
@@ -427,7 +473,7 @@
         tubes.forEach(function (tb) { tb.geo.setDrawRange(0, Math.floor((tb.total / 3) * e) * 3); });
         var yMax = -H / 2 + e * H;
         rungs.forEach(function (r) { r.visible = r.userData.y <= yMax; });
-        axis.material.opacity = 0.2 * e;
+        axis.material.opacity = axisOp * e;
         if (p >= 1) { signals.setVisible(true); signals.update(dt * (1 + boost * 2)); }
       },
       anchor: function (key, camera) {
@@ -470,8 +516,8 @@
       var r = rand();
       atoms.push({ p: p, kind: r < 0.55 ? 0 : r < 0.72 ? 1 : r < 0.86 ? 2 : 3, parent: pi });
     }
-    var fills = [FG, GREEN, TEAL, STEEL], sizes = [0.27, 0.26, 0.26, 0.16];
-    var bondMat = flat(SLATE), paths = [];
+    var fills = [ATOM, GREEN, TEAL, STEEL], sizes = [0.27, 0.26, 0.26, 0.16];
+    var bondMat = flat(BOND), paths = [];
     var nodes = atoms.map(function (a) {
       var grp = new THREE.Group();
       grp.add(inkBall(sizes[a.kind], fills[a.kind]));
@@ -492,8 +538,10 @@
       var rad = 3.85 + i * 0.2;
       var pv = new THREE.Group();
       pv.rotation.set(cfg[0], cfg[1], 0);
-      var ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.012, 6, 200),
-        new THREE.MeshBasicMaterial({ color: FG, transparent: true, opacity: 0.16 }));
+      var ringMat = new THREE.MeshBasicMaterial({ transparent: true });
+      ringMat.color = FG;
+      onTheme(function (name) { ringMat.opacity = name === 'dark' ? 0.16 : 0.3; });
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.012, 6, 200), ringMat);
       pv.add(ring);
       var spin = new THREE.Group();
       var e = inkBall(0.12, cfg[2]);
@@ -543,15 +591,14 @@
       nodes.push(col);
     });
 
-    var pos = [], col = [], links = [];
+    var pos = [], mix = [], links = [];
     for (var li = 0; li < layers.length - 1; li++) {
       links.push([]);
       nodes[li].forEach(function (a, ai) {
         nodes[li + 1].forEach(function (b, bi) {
           if (rand() < 0.62) {
             pos.push(a.x, a.y, a.z, b.x, b.y, b.z);
-            var c = o.bg.clone().lerp(STEEL, 0.25 + rand() * 0.35);
-            col.push(c.r, c.g, c.b, c.r, c.g, c.b);
+            mix.push(0.25 + rand() * 0.35);
             links[li].push([ai, bi]);
           }
         });
@@ -559,10 +606,19 @@
     }
     var lg = new THREE.BufferGeometry();
     lg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    lg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    var col = new Float32Array(pos.length);
+    lg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    var lc = new THREE.Color();
+    onTheme(function (name) {
+      mix.forEach(function (k, i) {
+        lc.copy(o.bg).lerp(STEEL, name === 'dark' ? k : k * 0.9 + 0.05);
+        col.set([lc.r, lc.g, lc.b, lc.r, lc.g, lc.b], i * 6);
+      });
+      lg.attributes.color.needsUpdate = true;
+    });
     g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true })));
 
-    var fills = [GREEN, FG, FG, TEAL], balls = [];
+    var fills = [GREEN, ATOM, ATOM, TEAL], balls = [];
     nodes.forEach(function (column, li) {
       column.forEach(function (p) {
         var b = inkBall(0.14, fills[li]);

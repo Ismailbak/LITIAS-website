@@ -17,7 +17,7 @@ var translations = {
   "common.close":     { fr: "Fermer", en: "Close" },
   "common.topbar":    { fr: "FMPC · Université Hassan II de Casablanca · CHU Ibn Rochd", en: "FMPC · Hassan II University of Casablanca · CHU Ibn Rochd" },
   "common.fullname":  { fr: "Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé", en: "Laboratory of Therapeutic Innovation and Artificial Intelligence in Health" },
-  "common.drag":      { fr: "Glisser pour pivoter", en: "Drag to rotate" },
+  "common.theme":     { fr: "Thème sombre", en: "Dark theme" },
   "common.contact":   { fr: "Écrire au laboratoire", en: "Write to the laboratory" },
 
   "meta.parent":      { fr: "Rattachement", en: "Attached to" },
@@ -154,8 +154,8 @@ var translations = {
     en: "Founded in 2026 in Casablanca, LITIAS develops artificial intelligence methods for the analysis and use of clinical data."
   },
   "about.fig": {
-    fr: "Modèle moléculaire boules-et-bâtonnets (illustration). Faites glisser pour le faire pivoter.",
-    en: "Ball-and-stick molecular model (illustration). Drag to rotate it."
+    fr: "Modèle moléculaire boules-et-bâtonnets (illustration).",
+    en: "Ball-and-stick molecular model (illustration)."
   },
   "about.s1": { fr: "Présentation", en: "Overview" },
   "about.s1.p1": {
@@ -216,8 +216,8 @@ var translations = {
   "pub.title":  { fr: "Publications", en: "Publications" },
   "pub.standfirst": { fr: "Articles, communications et posters du laboratoire.", en: "Papers, talks and posters from the laboratory." },
   "pub.fig": {
-    fr: "Double hélice d'ADN, modèle 3D interactif.",
-    en: "DNA double helix, interactive 3D model."
+    fr: "Double hélice d'ADN, modèle 3D animé.",
+    en: "DNA double helix, animated 3D model."
   },
   "pub.s1": { fr: "Liste", en: "List" },
   "pub.empty.t": { fr: "Aucune publication référencée pour l'instant", en: "No publications listed yet" },
@@ -280,6 +280,10 @@ function applyTranslations(lang) {
     if (!t || !t[lang]) return;
     if (el.hasAttribute('data-i18n-html')) el.innerHTML = t[lang].replace(/\n/g, '<br>');
     else el.textContent = t[lang];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+    var t = translations[el.getAttribute('data-i18n-aria')];
+    if (t && t[lang]) el.setAttribute('aria-label', t[lang]);
   });
   document.documentElement.setAttribute('lang', lang);
   document.querySelectorAll('.lang__btn').forEach(function (btn) {

@@ -9,6 +9,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     if (typeof initI18n === 'function') initI18n();
     initNav();
+    initTheme();
+    // no dragging anywhere: photos, links and selected text stay put (copying still works)
+    document.addEventListener('dragstart', function (e) { e.preventDefault(); });
     initReveal();
     initHeadline();
     initCounters();
@@ -55,6 +58,27 @@
     btn.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
     menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false); });
+  }
+
+  // ---------- Light / dark theme (light by default, choice remembered) ----------
+  function initTheme() {
+    var html = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var btns = document.querySelectorAll('[data-theme-toggle]');
+    var apply = function (theme, announce) {
+      if (theme === 'dark') html.setAttribute('data-theme', 'dark'); else html.removeAttribute('data-theme');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0d12' : '#f6f7f9');
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(theme === 'dark')); });
+      if (announce) document.dispatchEvent(new CustomEvent('theme:change', { detail: { theme: theme } }));
+    };
+    apply(html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('litias-theme', next); } catch (e) { /* private mode */ }
+        apply(next, true);
+      });
+    });
   }
 
   // ---------- Reveal on scroll ----------
