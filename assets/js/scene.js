@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LITIAS — Living 3D figures, drawn in ink on paper.
+   LITIAS — Living 3D figures on a dark stage.
    Markup:
      <div class="stage" data-scene="helix" data-hero-scene>   full-bleed hero
      <div class="figure__frame figure__frame--3d" data-scene="helix|molecule|network">
@@ -7,19 +7,20 @@
 
    Motion: draw-in on first view, gentle auto-rotation, mouse parallax,
    scroll speeds the rotation up (and lifts the hero), signals travel
-   along strands / bonds / connections. Flat ink + logo colours, no glow.
+   along strands / bonds / connections. Light lines, one green accent,
+   a soft halo on moving signals only.
    ========================================================================== */
 (function () {
   'use strict';
   if (typeof THREE === 'undefined') return;
 
-  var INK = new THREE.Color('#15191f');
-  var PAPER = new THREE.Color('#ebe7dc');
-  var GREEN = new THREE.Color('#5e8c34');
-  var CORAL = new THREE.Color('#c8573a');
-  var TEAL = new THREE.Color('#2a7b9b');
-  var SLATE = new THREE.Color('#8a8f96');
-  var SIGNALS = [CORAL, TEAL, GREEN];
+  var DARK = new THREE.Color('#0a0d12');     // outlines
+  var FG = new THREE.Color('#e3e9f0');       // strands, atoms
+  var GREEN = new THREE.Color('#9fd16f');    // the accent
+  var TEAL = new THREE.Color('#6cc0d6');
+  var SLATE = new THREE.Color('#4b5564');
+  var STEEL = new THREE.Color('#8994a3');
+  var SIGNALS = [GREEN, FG, GREEN, TEAL];
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var small = window.matchMedia('(max-width: 720px)').matches;
@@ -57,7 +58,7 @@
     var g = new THREE.Group();
     var geo = new THREE.SphereGeometry(radius, 24, 18);
     g.add(new THREE.Mesh(geo, flat(fill)));
-    var hull = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }));
+    var hull = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: DARK, side: THREE.BackSide }));
     hull.scale.setScalar(1.14);
     g.add(hull);
     return g;
@@ -85,7 +86,7 @@
   var DOT = dotTexture(false), SOFT = dotTexture(true);
 
   function pointsMat(size, opacity, soft) {
-    return new THREE.PointsMaterial({ size: size, map: soft ? SOFT : DOT, vertexColors: true, transparent: true, opacity: opacity, depthWrite: false, sizeAttenuation: true });
+    return new THREE.PointsMaterial({ size: size, map: soft ? SOFT : DOT, vertexColors: true, transparent: true, opacity: opacity, depthWrite: false, sizeAttenuation: true, blending: soft ? THREE.AdditiveBlending : THREE.NormalBlending });
   }
 
   function pointCloud(list, colors, material) {
@@ -116,7 +117,7 @@
       cols.push(SIGNALS[i % SIGNALS.length]);
     }
     var core = pointCloud(list, cols, pointsMat(o.core || 0.2, 1, false));
-    var halo = new THREE.Points(core.geometry, pointsMat(o.halo || 0.7, 0.22, true));
+    var halo = new THREE.Points(core.geometry, pointsMat(o.halo || 0.7, 0.4, true));
     halo.renderOrder = 2; core.renderOrder = 3;
     parent.add(halo); parent.add(core);
     var pos = core.geometry.attributes.position;
@@ -146,7 +147,7 @@
       nodes.push(new THREE.Vector3(v.x * rx, v.y * ry, v.z * rz));
       vel.push(new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(0.35));
     }
-    var dots = pointCloud(nodes, nodes.map(function () { return INK; }), pointsMat(0.13, 0.6, false));
+    var dots = pointCloud(nodes, nodes.map(function () { return STEEL; }), pointsMat(0.12, 0.7, false));
     parent.add(dots);
     var maxSeg = n * 6, lpos = new Float32Array(maxSeg * 6), lcol = new Float32Array(maxSeg * 6);
     var lg = new THREE.BufferGeometry();
@@ -170,7 +171,7 @@
           var d2 = nodes[a].distanceToSquared(nodes[b]);
           if (d2 < maxD2) {
             var k = 1 - Math.sqrt(d2) / maxD, o = s * 6;
-            c.copy(bg).lerp(INK, k * 0.5);
+            c.copy(bg).lerp(STEEL, k * 0.55);
             lpos[o] = nodes[a].x; lpos[o + 1] = nodes[a].y; lpos[o + 2] = nodes[a].z;
             lpos[o + 3] = nodes[b].x; lpos[o + 4] = nodes[b].y; lpos[o + 5] = nodes[b].z;
             lcol[o] = lcol[o + 3] = c.r; lcol[o + 1] = lcol[o + 4] = c.g; lcol[o + 2] = lcol[o + 5] = c.b;
@@ -188,7 +189,7 @@
     var list = [], cols = [];
     for (var i = 0; i < n; i++) {
       list.push(new THREE.Vector3((rand() - 0.5) * 44, (rand() - 0.5) * 26, (rand() - 0.5) * 16 - 4));
-      cols.push(bg.clone().lerp(INK, 0.25 + rand() * 0.3));
+      cols.push(bg.clone().lerp(FG, 0.12 + rand() * 0.3));
     }
     var dust = pointCloud(list, cols, pointsMat(0.06, 1, false));
     parent.add(dust);
@@ -201,7 +202,7 @@
       if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) return new THREE.Color(c);
       el = el.parentElement;
     }
-    return new THREE.Color('#f3f0e8');
+    return new THREE.Color('#0a0d12');
   }
 
   // ---------- one figure ----------
@@ -224,7 +225,7 @@
 
     var type = host.getAttribute('data-scene');
     var rand = mulberry32(type === 'molecule' ? 7 : 2026);
-    var fig = ({ helix: helix, molecule: molecule, network: network }[type] || helix)(pivot, rand, { hero: hero });
+    var fig = ({ helix: helix, molecule: molecule, network: network }[type] || helix)(pivot, rand, { hero: hero, bg: bg });
 
     var extras = [];
     if (hero) {
@@ -279,7 +280,7 @@
       if (hero) {
         camera.position.z = 26;
         var halfW = tan * camera.position.z * camera.aspect;
-        if (camera.aspect > 1.1) { base.x = halfW * 0.4; base.y = 0; base.s = 1; }
+        if (camera.aspect > 1.1) { base.x = halfW * 0.44; base.y = 0; base.s = 1; }
         else { base.x = 0; base.y = 0; base.s = 0.72; }
       } else {
         camera.position.z = fig.fit / tan * Math.max(1, 0.8 / camera.aspect);
@@ -381,14 +382,19 @@
       B.push(new THREE.Vector3(Math.cos(a + 2.6) * R, y, Math.sin(a + 2.6) * R));
     }
 
-    var inkMat = flat(INK);
-    var tubes = [A, B].map(function (pts) {
-      var geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), N * 5, 0.075, 8, false);
-      g.add(new THREE.Mesh(geo, inkMat));
-      return { geo: geo, total: geo.index.count };
+    var strandMat = flat(FG);
+    var sheenMat = new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false });
+    var tubes = [];
+    [A, B].forEach(function (pts) {
+      var curve = new THREE.CatmullRomCurve3(pts);
+      var geo = new THREE.TubeGeometry(curve, N * 5, 0.075, 8, false);
+      var sheen = new THREE.TubeGeometry(curve, N * 3, 0.26, 8, false);
+      g.add(new THREE.Mesh(geo, strandMat));
+      g.add(new THREE.Mesh(sheen, sheenMat));
+      tubes.push({ geo: geo, total: geo.index.count }, { geo: sheen, total: sheen.index.count });
     });
 
-    var pairs = [[GREEN, CORAL], [CORAL, GREEN], [TEAL, SLATE], [SLATE, TEAL]];
+    var pairs = [[GREEN, SLATE], [SLATE, GREEN], [GREEN, GREEN], [TEAL, SLATE], [SLATE, STEEL]];
     var rungs = [], paths = [A, B, A.slice().reverse(), B.slice().reverse()];
     for (i = 1; i < N - 1; i += 2) {
       var p = pairs[Math.floor(rand() * pairs.length)];
@@ -396,8 +402,8 @@
       var r = new THREE.Group();
       r.add(rod(A[i], mid, 0.06, flat(p[0])));
       r.add(rod(mid, B[i], 0.06, flat(p[1])));
-      r.add(inkBall(0.1, PAPER).translateX(A[i].x).translateY(A[i].y).translateZ(A[i].z));
-      r.add(inkBall(0.1, PAPER).translateX(B[i].x).translateY(B[i].y).translateZ(B[i].z));
+      r.add(inkBall(0.1, FG).translateX(A[i].x).translateY(A[i].y).translateZ(A[i].z));
+      r.add(inkBall(0.1, FG).translateX(B[i].x).translateY(B[i].y).translateZ(B[i].z));
       r.userData.y = A[i].y;
       r.visible = false;
       g.add(r);
@@ -406,7 +412,7 @@
     }
 
     var axisGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -H / 2 - 0.8, 0), new THREE.Vector3(0, H / 2 + 0.8, 0)]);
-    var axis = new THREE.Line(axisGeo, new THREE.LineDashedMaterial({ color: INK, dashSize: 0.22, gapSize: 0.18, transparent: true, opacity: 0.45 }));
+    var axis = new THREE.Line(axisGeo, new THREE.LineDashedMaterial({ color: FG, dashSize: 0.22, gapSize: 0.18, transparent: true, opacity: 0.2 }));
     axis.computeLineDistances();
     g.add(axis);
 
@@ -421,7 +427,7 @@
         tubes.forEach(function (tb) { tb.geo.setDrawRange(0, Math.floor((tb.total / 3) * e) * 3); });
         var yMax = -H / 2 + e * H;
         rungs.forEach(function (r) { r.visible = r.userData.y <= yMax; });
-        axis.material.opacity = 0.45 * e;
+        axis.material.opacity = 0.2 * e;
         if (p >= 1) { signals.setVisible(true); signals.update(dt * (1 + boost * 2)); }
       },
       anchor: function (key, camera) {
@@ -464,8 +470,8 @@
       var r = rand();
       atoms.push({ p: p, kind: r < 0.55 ? 0 : r < 0.72 ? 1 : r < 0.86 ? 2 : 3, parent: pi });
     }
-    var fills = [PAPER, CORAL, TEAL, PAPER], sizes = [0.27, 0.26, 0.26, 0.16];
-    var bondMat = flat(INK), paths = [];
+    var fills = [FG, GREEN, TEAL, STEEL], sizes = [0.27, 0.26, 0.26, 0.16];
+    var bondMat = flat(SLATE), paths = [];
     var nodes = atoms.map(function (a) {
       var grp = new THREE.Group();
       grp.add(inkBall(sizes[a.kind], fills[a.kind]));
@@ -482,12 +488,12 @@
 
     // electron orbits
     var orbits = [];
-    [[1.2, 0.2, CORAL], [0.3, 1.0, TEAL], [-0.7, -0.5, GREEN]].forEach(function (cfg, i) {
+    [[1.2, 0.2, GREEN], [0.3, 1.0, TEAL], [-0.7, -0.5, FG]].forEach(function (cfg, i) {
       var rad = 3.85 + i * 0.2;
       var pv = new THREE.Group();
       pv.rotation.set(cfg[0], cfg[1], 0);
       var ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.012, 6, 200),
-        new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0.35 }));
+        new THREE.MeshBasicMaterial({ color: FG, transparent: true, opacity: 0.16 }));
       pv.add(ring);
       var spin = new THREE.Group();
       var e = inkBall(0.12, cfg[2]);
@@ -525,7 +531,7 @@
   // ------------------------------------------------------------------
   // Layered neural network; signals walk from input to output
   // ------------------------------------------------------------------
-  function network(root, rand) {
+  function network(root, rand, o) {
     var g = new THREE.Group();
     root.add(g);
     var layers = [6, 9, 9, 4], gapX = 1.75, nodes = [];
@@ -544,7 +550,7 @@
         nodes[li + 1].forEach(function (b, bi) {
           if (rand() < 0.62) {
             pos.push(a.x, a.y, a.z, b.x, b.y, b.z);
-            var c = INK.clone().lerp(PAPER, 0.55 + rand() * 0.3);
+            var c = o.bg.clone().lerp(STEEL, 0.25 + rand() * 0.35);
             col.push(c.r, c.g, c.b, c.r, c.g, c.b);
             links[li].push([ai, bi]);
           }
@@ -556,7 +562,7 @@
     lg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true })));
 
-    var fills = [GREEN, PAPER, PAPER, CORAL], balls = [];
+    var fills = [GREEN, FG, FG, TEAL], balls = [];
     nodes.forEach(function (column, li) {
       column.forEach(function (p) {
         var b = inkBall(0.14, fills[li]);

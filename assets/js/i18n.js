@@ -17,7 +17,7 @@ var translations = {
   "common.close":     { fr: "Fermer", en: "Close" },
   "common.topbar":    { fr: "FMPC · Université Hassan II de Casablanca · CHU Ibn Rochd", en: "FMPC · Hassan II University of Casablanca · CHU Ibn Rochd" },
   "common.fullname":  { fr: "Laboratoire de l'Innovation Thérapeutique et de l'Intelligence Artificielle en Santé", en: "Laboratory of Therapeutic Innovation and Artificial Intelligence in Health" },
-  "common.drag":      { fr: "← glisser pour pivoter →", en: "← drag to rotate →" },
+  "common.drag":      { fr: "Glisser pour pivoter", en: "Drag to rotate" },
   "common.contact":   { fr: "Écrire au laboratoire", en: "Write to the laboratory" },
 
   "meta.parent":      { fr: "Rattachement", en: "Attached to" },
@@ -30,7 +30,7 @@ var translations = {
   // ---------- Home ----------
   "home.kicker": { fr: "Laboratoire de recherche — Casablanca, depuis 2026", en: "Research laboratory — Casablanca, since 2026" },
   "home.headline": {
-    fr: "Innover en santé grâce à l'<em>intelligence artificielle</em> et aux données cliniques.",
+    fr: "Innover en santé grâce à <em>l'intelligence artificielle</em> et aux données cliniques.",
     en: "Innovating in healthcare through <em>artificial intelligence</em> and clinical data."
   },
   "home.standfirst": {
@@ -40,8 +40,8 @@ var translations = {
   "home.cta.domains": { fr: "Domaines de recherche", en: "Research areas" },
   "home.cta.news":    { fr: "Journée doctorale 2026", en: "Doctoral Day 2026" },
   "home.fig1": {
-    fr: "<b>Fig. 1</b> — Double hélice d'ADN, modèle 3D animé.",
-    en: "<b>Fig. 1</b> — DNA double helix, animated 3D model."
+    fr: "Double hélice d'ADN, modèle 3D animé.",
+    en: "DNA double helix, animated 3D model."
   },
   "num.phd":     { fr: "Doctorants", en: "PhD students" },
   "num.teams":   { fr: "Équipes de recherche", en: "Research teams" },
@@ -86,8 +86,8 @@ var translations = {
 
   "home.s4": { fr: "Actualités", en: "News" },
   "home.fig2": {
-    fr: "<b>Fig. 2</b> — Signature de conventions lors de la Journée doctorale, EMSI Tanger.",
-    en: "<b>Fig. 2</b> — Signing of agreements at the Doctoral Day, EMSI Tangier."
+    fr: "Signature de conventions lors de la Journée doctorale, EMSI Tanger.",
+    en: "Signing of agreements at the Doctoral Day, EMSI Tangier."
   },
 
   "home.s5": { fr: "Partenaires", en: "Partners" },
@@ -139,11 +139,11 @@ var translations = {
   "dd.h2.d": { fr: "Discussions directes autour des posters scientifiques.", en: "Direct discussions around scientific posters." },
   "dd.h3.t": { fr: "Conventions", en: "Agreements" },
   "dd.h3.d": { fr: "Signature de conventions cadres de partenariat.", en: "Signing of framework partnership agreements." },
-  "dd.f1": { fr: "<b>Fig. 1</b> — Signature de conventions.", en: "<b>Fig. 1</b> — Signing of agreements." },
-  "dd.f2": { fr: "<b>Fig. 2</b> — Exposé scientifique.", en: "<b>Fig. 2</b> — Scientific talk." },
-  "dd.f3": { fr: "<b>Fig. 3</b> — Session posters.", en: "<b>Fig. 3</b> — Poster session." },
-  "dd.f4": { fr: "<b>Fig. 4</b> — Échanges autour d'un poster.", en: "<b>Fig. 4</b> — Discussion around a poster." },
-  "dd.f5": { fr: "<b>Fig. 5</b> — Convention cadre de partenariat.", en: "<b>Fig. 5</b> — Framework partnership agreement." },
+  "dd.f1": { fr: "Signature de conventions.", en: "Signing of agreements." },
+  "dd.f2": { fr: "Exposé scientifique.", en: "Scientific talk." },
+  "dd.f3": { fr: "Session posters.", en: "Poster session." },
+  "dd.f4": { fr: "Échanges autour d'un poster.", en: "Discussion around a poster." },
+  "dd.f5": { fr: "Convention cadre de partenariat.", en: "Framework partnership agreement." },
   "dd.gallery": { fr: "Photographies", en: "Photographs" },
 
   // ---------- About ----------
@@ -154,8 +154,8 @@ var translations = {
     en: "Founded in 2026 in Casablanca, LITIAS develops artificial intelligence methods for the analysis and use of clinical data."
   },
   "about.fig": {
-    fr: "<b>Fig. 1</b> — Modèle moléculaire boules-et-bâtonnets (illustration). Faites glisser pour le faire pivoter.",
-    en: "<b>Fig. 1</b> — Ball-and-stick molecular model (illustration). Drag to rotate it."
+    fr: "Modèle moléculaire boules-et-bâtonnets (illustration). Faites glisser pour le faire pivoter.",
+    en: "Ball-and-stick molecular model (illustration). Drag to rotate it."
   },
   "about.s1": { fr: "Présentation", en: "Overview" },
   "about.s1.p1": {
@@ -194,8 +194,8 @@ var translations = {
     en: "One director, three PhD students and three research teams."
   },
   "teams.fig": {
-    fr: "<b>Fig. 1</b> — Réseau de neurones artificiels : couche d'entrée, couches cachées, couche de sortie (illustration).",
-    en: "<b>Fig. 1</b> — Artificial neural network: input layer, hidden layers, output layer (illustration)."
+    fr: "Réseau de neurones artificiels : couche d'entrée, couches cachées, couche de sortie (illustration).",
+    en: "Artificial neural network: input layer, hidden layers, output layer (illustration)."
   },
   "teams.s1": { fr: "Direction", en: "Leadership" },
   "teams.s2": { fr: "Doctorants", en: "PhD students" },
@@ -216,8 +216,8 @@ var translations = {
   "pub.title":  { fr: "Publications", en: "Publications" },
   "pub.standfirst": { fr: "Articles, communications et posters du laboratoire.", en: "Papers, talks and posters from the laboratory." },
   "pub.fig": {
-    fr: "<b>Fig. 1</b> — Double hélice d'ADN, modèle 3D interactif.",
-    en: "<b>Fig. 1</b> — DNA double helix, interactive 3D model."
+    fr: "Double hélice d'ADN, modèle 3D interactif.",
+    en: "DNA double helix, interactive 3D model."
   },
   "pub.s1": { fr: "Liste", en: "List" },
   "pub.empty.t": { fr: "Aucune publication référencée pour l'instant", en: "No publications listed yet" },
@@ -251,7 +251,7 @@ var translations = {
   "form.submit": { fr: "Préparer l'email", en: "Prepare the email" },
   "form.note": { fr: "Le bouton ouvre votre messagerie avec le message prérempli ; rien n'est envoyé depuis ce site.", en: "The button opens your email app with the message pre-filled; nothing is sent from this site." },
   "contact.s2": { fr: "Plan", en: "Map" },
-  "contact.fig": { fr: "<b>Fig. 1</b> — CHU Ibn Rochd, Casablanca.", en: "<b>Fig. 1</b> — CHU Ibn Rochd, Casablanca." },
+  "contact.fig": { fr: "CHU Ibn Rochd, Casablanca.", en: "CHU Ibn Rochd, Casablanca." },
 
   // ---------- Placeholders (to replace with real content) ----------
   "ph.photo":   { fr: "Photo à venir", en: "Photo to come" },
