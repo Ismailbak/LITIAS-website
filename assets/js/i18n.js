@@ -250,6 +250,14 @@ var translations = {
   "contact.s2": { fr: "Plan", en: "Map" },
   "contact.fig": { fr: "<b>Fig. 1</b> — CHU Ibn Rochd, Casablanca.", en: "<b>Fig. 1</b> — CHU Ibn Rochd, Casablanca." },
 
+  // ---------- Placeholders (to replace with real content) ----------
+  "ph.photo":   { fr: "Photo à venir", en: "Photo to come" },
+  "ph.topic.l": { fr: "Sujet de thèse", en: "Thesis topic" },
+  "ph.topic":   { fr: "à préciser", en: "to be confirmed" },
+  "ph.link":    { fr: "(lien à venir)", en: "(link to come)" },
+  "contact.phone":  { fr: "Téléphone", en: "Phone" },
+  "contact.social": { fr: "Réseaux", en: "Social" },
+
   // ---------- Footer ----------
   "footer.nav": { fr: "Pages", en: "Pages" },
   "footer.contact": { fr: "Contact", en: "Contact" },

@@ -12,6 +12,11 @@
     initReveal();
     initLightbox();
     initContactForm();
+    // placeholder links (social profiles not provided yet) do nothing
+    document.querySelectorAll('a[data-placeholder]').forEach(function (a) {
+      a.setAttribute('aria-disabled', 'true');
+      a.addEventListener('click', function (e) { e.preventDefault(); });
+    });
     document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   });
 
